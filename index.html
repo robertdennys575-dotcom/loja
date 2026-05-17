@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WB IMPORTS — Moda Masculina Streetwear</title>
+<meta name="description" content="WB IMPORTS - Moda masculina streetwear premium. Camisas, bermudas, bonés e acessórios. Compre online com segurança.">
+<meta property="og:title" content="WB IMPORTS — Moda Masculina Streetwear">
+<meta property="og:description" content="As melhores roupas masculinas com estilo urbano e preços acessíveis.">
+<meta property="og:image" content="https://i.postimg.cc/nVBKPgWs/Chat-GPT-Image-3-de-mai-de-2026-22-07-22.png">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0a0a0a;
+  --dark:#141414;
+  --dark2:#1e1e1e;
+  --dark3:#2a2a2a;
+  --grey:#888;
+  --grey2:#555;
+  --light:#f5f5f5;
+  --white:#ffffff;
+  --purple:#7c3aed;
+  --purple2:#6d28d9;
+  --purple3:#ede9fe;
+  --green:#16a34a;
+  --green-bg:#dcfce7;
+  --red:#dc2626;
+  --red-bg:#fee2e2;
+  --blue:#0077b6;
+  --mp:#009EE3;
+  --wa:#25D366;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 2px 16px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.16);
+  --sidebar:280px;
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#f2f2f2;color:var(--black);min-height:100vh;}
+
+.layout{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar);
+  background:var(--black);
+  position:fixed;
+  top:0;left:0;
+  height:100vh;
+  overflow-y:auto;
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sidebar-logo{
+  padding:28px 24px 20px;
+  border-bottom:1px solid #1e1e1e;
+  cursor:pointer;
+  user-select:none;
+}
+.sidebar-logo img{height:44px;width:auto;}
+.sidebar-logo .brand{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:white;letter-spacing:2px;display:block;margin-top:4px;}
+.sidebar-logo .tagline{font-size:.65rem;color:var(--grey);letter-spacing:1px;text-transform:uppercase;}
+
+/* Secret logo click indicator (subtle) */
+.logo-click-hint{
+  width:100%;
+  height:3px;
+  background:transparent;
+  display:flex;
+  gap:2px;
+  padding:0 24px;
+  margin-top:4px;
+  transition:.3s;
+}
+.logo-click-dot{
+  height:3px;
+  flex:1;
+  background:#1a1a1a;
+  border-radius:2px;
+  transition:.3s;
+}
+.logo-click-dot.lit{background:var(--purple);}
+
+.sidebar-search{padding:14px 16px;border-bottom:1px solid #1e1e1e;}
+.sidebar-search input{
+  width:100%;
+  background:#1e1e1e;
+  border:1px solid #2a2a2a;
+  border-radius:8px;
+  padding:9px 12px;
+  color:white;
+  font-size:.82rem;
+  font-family:'DM Sans',sans-serif;
+  outline:none;
+  transition:.2s;
+}
+.sidebar-search input:focus{border-color:var(--purple);}
+.sidebar-search input::placeholder{color:#555;}
+
+.sidebar-nav{padding:12px 0;flex:1;}
+.sidebar-section-title{font-size:.58rem;color:#444;letter-spacing:2px;text-transform:uppercase;padding:10px 20px 4px;}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 20px;
+  color:#888;
+  font-size:.82rem;
+  cursor:pointer;
+  transition:.15s;
+  border-left:3px solid transparent;
+  user-select:none;
+}
+.sidebar-item:hover{color:white;background:#1a1a1a;}
+.sidebar-item.active{color:white;border-left-color:var(--purple);background:#1a1a1a;}
+.sidebar-item .icon{font-size:1rem;width:20px;text-align:center;}
+.sidebar-item .count{margin-left:auto;background:#2a2a2a;color:#888;font-size:.6rem;padding:1px 6px;border-radius:10px;}
+.sidebar-item.active .count{background:var(--purple);color:white;}
+
+.sidebar-footer{padding:16px;border-top:1px solid #1e1e1e;}
+.user-pill{
+  display:flex;align-items:center;gap:10px;
+  background:#1e1e1e;border-radius:10px;
+  padding:10px 12px;cursor:pointer;
+  transition:.2s;
+}
+.user-pill:hover{background:#2a2a2a;}
+.user-avatar{width:32px;height:32px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;color:white;font-weight:700;flex-shrink:0;}
+.user-name{font-size:.78rem;color:white;font-weight:600;}
+.user-sub{font-size:.62rem;color:#555;}
+
+/* MAIN CONTENT */
+.main{
+  margin-left:var(--sidebar);
+  flex:1;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* TOPBAR (mobile) */
+.topbar{
+  display:none;
+  background:var(--black);
+  padding:12px 16px;
+  align-items:center;
+  gap:12px;
+  position:sticky;
+  top:0;z-index:150;
+}
+.topbar .logo-small{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:white;letter-spacing:2px;cursor:pointer;user-select:none;}
+.topbar-search{flex:1;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:6px;}
+.topbar-search input{border:none;outline:none;background:transparent;color:white;font-size:.82rem;font-family:'DM Sans',sans-serif;width:100%;}
+.topbar-search input::placeholder{color:#555;}
+.topbar-icon{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:white;font-size:1rem;position:relative;flex-shrink:0;}
+.hamburger{background:none;border:none;color:white;font-size:1.3rem;cursor:pointer;flex-shrink:0;}
+
+/* CART BADGE */
+.cart-count{
+  position:absolute;top:-5px;right:-5px;
+  background:var(--red);color:white;
+  font-size:.5rem;font-weight:700;
+  min-width:16px;height:16px;
+  border-radius:8px;padding:0 3px;
+  display:none;align-items:center;justify-content:center;
+}
+.cart-count.show{display:flex;}
+
+/* HERO */
+.hero{
+  background:var(--black);
+  position:relative;
+  overflow:hidden;
+  margin:16px;
+  border-radius:20px;
+}
+.hero-slides{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.hero-slide{
+  min-width:100%;
+  min-height:260px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;}
+.hero-slide .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.3) 100%);}
+.hero-content{position:relative;z-index:2;padding:36px 40px;}
+.hero-tag{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:8px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:white;line-height:1;margin-bottom:8px;letter-spacing:2px;}
+.hero-sub{font-size:.85rem;color:rgba(255,255,255,.7);margin-bottom:20px;}
+.hero-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--purple);color:white;
+  padding:10px 20px;border-radius:8px;
+  font-size:.82rem;font-weight:700;
+  cursor:pointer;border:none;
+  transition:.2s;letter-spacing:.5px;
+  font-family:'DM Sans',sans-serif;
+}
+.hero-btn:hover{background:var(--purple2);transform:translateY(-1px);}
+.hero-dots{position:absolute;bottom:14px;right:16px;display:flex;gap:5px;}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;transition:.2s;}
+.hero-dot.active{background:white;width:20px;border-radius:3px;}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);color:white;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:5;transition:.2s;}
+.hero-arrow:hover{background:rgba(255,255,255,.2);}
+.hero-arrow.left{left:12px;}
+.hero-arrow.right{right:12px;}
+
+/* PROMO TIMER */
+.promo-strip{
+  margin:0 16px 16px;
+  background:linear-gradient(135deg,var(--dark) 0%,#1a0a2e 100%);
+  border:1px solid #2a1a4a;
+  border-radius:var(--radius);
+  padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.promo-left strong{display:block;color:white;font-size:.9rem;margin-bottom:2px;}
+.promo-left span{color:#888;font-size:.68rem;}
+.timer{display:flex;gap:6px;}
+.timer-unit{background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.3);border-radius:8px;padding:6px 10px;text-align:center;min-width:44px;}
+.timer-unit .n{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:white;line-height:1;}
+.timer-unit .l{display:block;font-size:.5rem;color:#666;text-transform:uppercase;letter-spacing:1px;}
+
+/* TRUST BAR */
+.trust-bar{
+  margin:0 16px 16px;
+  background:var(--green-bg);
+  border:1px solid #86efac;
+  border-radius:var(--radius);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+  cursor:pointer;transition:.2s;
+}
+.trust-bar:hover{background:#bbf7d0;}
+.trust-bar .t-icon{font-size:1.2rem;flex-shrink:0;}
+.trust-bar .t-text strong{display:block;font-size:.78rem;color:var(--green);font-weight:700;}
+.trust-bar .t-text span{font-size:.65rem;color:#166534;}
+.trust-bar .t-arrow{margin-left:auto;color:#86efac;}
+
+/* SECTION HEADER */
+.section-head{
+  padding:4px 16px 12px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.section-head h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:1px;color:var(--black);}
+.section-head .sh-sub{font-size:.7rem;color:var(--grey);margin-top:-2px;}
+.section-head .sh-link{font-size:.72rem;color:var(--purple);font-weight:700;cursor:pointer;}
+
+/* FILTERS */
+.filters{display:flex;gap:8px;padding:0 16px 16px;overflow-x:auto;scrollbar-width:none;}
+.filters::-webkit-scrollbar{display:none;}
+.filter-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 14px;
+  background:white;
+  border:1.5px solid #e5e5e5;
+  border-radius:30px;
+  font-size:.76rem;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;white-space:nowrap;
+  transition:.15s;color:#555;font-weight:500;
+  flex-shrink:0;
+}
+.filter-btn:hover{border-color:var(--purple);color:var(--purple);}
+.filter-btn.active{background:var(--black);border-color:var(--black);color:white;}
+
+.price-filter{display:flex;align-items:center;gap:10px;padding:0 16px 16px;}
+.price-filter label{font-size:.72rem;color:#888;white-space:nowrap;}
+.price-filter input[type=range]{flex:1;accent-color:var(--purple);}
+.price-filter .price-val{font-size:.76rem;font-weight:700;color:var(--purple);min-width:70px;}
+
+/* PRODUCTS GRID */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;
+  padding:0 16px 80px;
+}
+.product-card{
+  background:white;
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  position:relative;
+}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.product-card:active{transform:scale(.98);}
+.product-card.out-of-stock{opacity:.6;pointer-events:none;}
+.product-card.out-of-stock::after{
+  content:'ESGOTADO';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-20deg);
+  background:rgba(0,0,0,.75);color:white;
+  font-size:.8rem;font-weight:700;
+  padding:5px 12px;border-radius:6px;letter-spacing:1px;
+}
+.card-img-wrap{position:relative;overflow:hidden;background:#f8f8f8;}
+.card-img-wrap img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .4s;}
+.product-card:hover .card-img-wrap img{transform:scale(1.06);}
+.card-badge-tl{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap;}
+.card-badge{font-size:.55rem;font-weight:700;padding:3px 7px;border-radius:5px;letter-spacing:.5px;}
+.cb-hot{background:#1a1a1a;color:white;}
+.cb-new{background:var(--purple);color:white;}
+.cb-sale{background:#dc2626;color:white;}
+.cb-low{background:#f59e0b;color:white;}
+.card-actions{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;opacity:0;transition:.2s;}
+.product-card:hover .card-actions{opacity:1;}
+.card-action-btn{width:30px;height:30px;background:rgba(255,255,255,.9);backdrop-filter:blur(4px);border:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:.15s;}
+.card-action-btn:hover{background:white;transform:scale(1.1);}
+.wishlist-btn.wishlisted{background:#fef2f2;}
+.card-info{padding:12px;}
+.card-name{font-size:.76rem;color:#333;line-height:1.35;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;}
+.card-price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;}
+.card-price{font-size:.95rem;font-weight:700;color:var(--black);}
+.card-old-price{font-size:.65rem;text-decoration:line-through;color:#bbb;}
+.card-discount{font-size:.58rem;color:var(--green);font-weight:700;background:var(--green-bg);padding:1px 5px;border-radius:4px;}
+.card-install{font-size:.6rem;color:#888;margin-top:2px;}
+.card-sold{font-size:.58rem;color:#bbb;display:flex;align-items:center;gap:3px;margin-top:3px;}
+.sold-bar{flex:1;height:3px;background:#f0f0f0;border-radius:2px;overflow:hidden;}
+.sold-bar-fill{height:100%;background:linear-gradient(90deg,var(--purple),#a855f7);border-radius:2px;}
+
+/* SKELETON */
+.skeleton{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.skel-img{width:100%;height:200px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200%;animation:shimmer 1.5s infinite;}
+.skel-line{height:10px;margin:8px;border-radius:4px;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200%;animation:shimmer 1.5s infinite;}
+.skel-line.s{width:60%;}.skel-line.xs{width:40%;}
+@keyframes shimmer{to{background-position:-200% 0;}}
+
+/* EMPTY STATE */
+.empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;}
+.empty-state .e-icon{font-size:3rem;margin-bottom:12px;}
+.empty-state h3{font-size:1rem;color:#333;margin-bottom:6px;}
+.empty-state p{font-size:.78rem;color:#999;}
+
+/* PRODUCT MODAL */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(4px);
+  display:none;
+  justify-content:center;
+  align-items:flex-end;
+  z-index:1000;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:white;
+  width:100%;max-width:560px;
+  max-height:92vh;
+  overflow-y:auto;
+  border-radius:20px 20px 0 0;
+  position:relative;
+  animation:slideUp .35s cubic-bezier(.4,0,.2,1);
+}
+@media(min-width:768px){
+  .modal-overlay{align-items:center;}
+  .modal-box{border-radius:20px;max-height:88vh;}
+}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-handle{width:36px;height:4px;background:#e5e5e5;border-radius:2px;margin:10px auto 0;}
+.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;background:#f5f5f5;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:10;color:#555;transition:.2s;}
+.modal-close:hover{background:#eee;}
+
+/* Gallery */
+.gallery{position:relative;background:#fafafa;}
+.gallery-main{width:100%;height:320px;object-fit:contain;display:block;cursor:zoom-in;}
+.gallery-arrows{display:none;}
+.gallery-arrows.show{display:flex;}
+.gal-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);color:white;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;z-index:5;}
+.gal-arrow.prev{left:8px;}
+.gal-arrow.next{right:8px;}
+.gallery-dots{display:flex;justify-content:center;gap:5px;padding:8px 0;}
+.gal-dot{width:6px;height:6px;border-radius:50%;background:#ddd;border:none;cursor:pointer;transition:.2s;}
+.gal-dot.active{background:var(--purple);width:18px;border-radius:3px;}
+.gallery-thumbs{display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none;}
+.gallery-thumbs::-webkit-scrollbar{display:none;}
+.gal-thumb{width:54px;height:54px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:.15px;}
+.gal-thumb.active{border-color:var(--purple);}
+
+/* Product Details */
+.prod-details{padding:16px 18px 24px;}
+.prod-title{font-size:1rem;font-weight:700;color:var(--black);line-height:1.4;margin-bottom:8px;}
+.prod-rating{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.stars{color:#f59e0b;font-size:.85rem;}
+.rating-count{font-size:.7rem;color:#888;}
+.prod-price-block{margin-bottom:14px;}
+.prod-price{font-size:1.6rem;font-weight:700;color:var(--black);}
+.prod-old{font-size:.85rem;text-decoration:line-through;color:#bbb;margin-left:6px;}
+.prod-disc{font-size:.72rem;color:var(--green);font-weight:700;background:var(--green-bg);padding:2px 7px;border-radius:5px;margin-left:4px;}
+.prod-install{font-size:.76rem;color:#666;margin-top:3px;}
+.prod-sku{font-size:.62rem;color:#bbb;font-family:'JetBrains Mono',monospace;margin-top:2px;}
+.prod-desc{font-size:.78rem;color:#555;line-height:1.7;margin:12px 0;background:#fafafa;padding:12px;border-radius:8px;white-space:pre-line;max-height:160px;overflow-y:auto;}
+
+.option-group{margin:12px 0;}
+.option-label{font-size:.78rem;font-weight:700;color:#222;display:block;margin-bottom:7px;}
+.option-label span{color:var(--purple);}
+.option-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.opt-chip{
+  padding:7px 14px;border:1.5px solid #e5e5e5;
+  border-radius:8px;cursor:pointer;font-size:.78rem;
+  transition:.15s;background:white;user-select:none;color:#555;
+  display:flex;align-items:center;gap:5px;
+}
+.opt-chip:hover{border-color:var(--purple);color:var(--purple);}
+.opt-chip.sel{border-color:var(--purple);background:var(--purple3);color:var(--purple);font-weight:700;}
+.color-dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.1);}
+.size-note{font-size:.62rem;color:#999;margin-top:5px;}
+
+.qty-row{display:flex;align-items:center;gap:16px;margin:14px 0;}
+.qty-row label{font-size:.78rem;font-weight:700;}
+.qty-ctrl{display:flex;align-items:center;gap:8px;}
+.qty-btn{width:32px;height:32px;border-radius:50%;border:1.5px solid #e5e5e5;background:white;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.qty-btn:hover{border-color:var(--purple);color:var(--purple);}
+.qty-val{font-size:1rem;font-weight:700;min-width:28px;text-align:center;}
+
+.btn-add-cart{width:100%;padding:14px;background:var(--black);color:white;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-family:'DM Sans',sans-serif;letter-spacing:.3px;}
+.btn-add-cart:hover{background:#1a1a1a;transform:translateY(-1px);}
+.btn-wishlist-prod{width:100%;padding:10px;background:white;color:#555;border:1.5px solid #e5e5e5;border-radius:10px;font-size:.82rem;cursor:pointer;margin-top:7px;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s;font-family:'DM Sans',sans-serif;}
+.btn-wishlist-prod:hover{border-color:var(--purple);color:var(--purple);}
+.btn-share-prod{width:100%;padding:10px;background:white;color:#555;border:1.5px solid #e5e5e5;border-radius:10px;font-size:.82rem;cursor:pointer;margin-top:7px;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s;font-family:'DM Sans',sans-serif;}
+.btn-share-prod:hover{border-color:var(--blue);color:var(--blue);}
+.guarantee-line{text-align:center;font-size:.62rem;color:#bbb;margin-top:10px;}
+
+/* Reviews */
+.reviews-section{margin-top:16px;border-top:1px solid #f0f0f0;padding-top:14px;}
+.reviews-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.reviews-header h4{font-size:.9rem;font-weight:700;}
+.avg-badge{background:var(--purple3);color:var(--purple);font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px;}
+.review-item{background:#fafafa;border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+.review-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.review-name{font-size:.75rem;font-weight:700;}
+.review-stars{color:#f59e0b;font-size:.78rem;}
+.review-text{font-size:.73rem;color:#555;line-height:1.5;}
+.review-date{font-size:.6rem;color:#bbb;margin-top:3px;}
+.add-review{margin-top:12px;}
+.add-review h5{font-size:.8rem;font-weight:700;margin-bottom:8px;}
+.review-form input,.review-form select,.review-form textarea{width:100%;padding:8px 10px;margin-bottom:6px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:.76rem;font-family:'DM Sans',sans-serif;outline:none;transition:.15s;}
+.review-form input:focus,.review-form select:focus,.review-form textarea:focus{border-color:var(--purple);}
+.review-form textarea{height:56px;resize:vertical;}
+.btn-review{background:var(--purple);color:white;border:none;padding:8px 16px;border-radius:8px;font-size:.76rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* ZOOM */
+.zoom-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;justify-content:center;align-items:center;}
+.zoom-overlay.open{display:flex;}
+.zoom-overlay img{max-width:95vw;max-height:95vh;object-fit:contain;}
+.zoom-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.15);border:none;color:white;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;}
+
+/* CART DRAWER */
+.cart-drawer{position:fixed;top:0;right:-420px;width:380px;max-width:95vw;height:100vh;background:white;box-shadow:-4px 0 40px rgba(0,0,0,.15);transition:right .35s cubic-bezier(.4,0,.2,1);z-index:500;display:flex;flex-direction:column;}
+.cart-drawer.open{right:0;}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:499;}
+.cart-overlay.open{display:block;}
+.cart-head{background:var(--black);color:white;padding:18px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.cart-head h3{font-size:1rem;font-weight:700;}
+.cart-close-btn{background:none;border:none;color:white;font-size:1.4rem;cursor:pointer;line-height:1;}
+.cart-body{flex:1;overflow-y:auto;}
+.cart-empty{padding:60px 20px;text-align:center;color:#bbb;}
+.cart-empty .ce-icon{font-size:3rem;display:block;margin-bottom:12px;}
+.cart-item{padding:12px 16px;border-bottom:1px solid #f5f5f5;display:flex;gap:12px;align-items:flex-start;}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px;background:#f0f0f0;flex-shrink:0;}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-size:.75rem;font-weight:600;color:#222;line-height:1.3;margin-bottom:3px;}
+.ci-price{font-size:.88rem;font-weight:700;color:var(--purple);}
+.ci-qty{display:flex;align-items:center;gap:6px;margin-top:5px;}
+.ci-qty-btn{width:24px;height:24px;border-radius:50%;border:1px solid #e5e5e5;background:white;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.ci-qty-btn:hover{border-color:var(--purple);}
+.ci-qty-num{font-size:.82rem;font-weight:700;min-width:20px;text-align:center;}
+.ci-remove{background:none;border:none;color:#ccc;font-size:1.1rem;cursor:pointer;flex-shrink:0;padding:4px;margin-top:2px;transition:.15s;}
+.ci-remove:hover{color:var(--red);}
+
+.cart-footer{flex-shrink:0;border-top:1px solid #f0f0f0;}
+.cart-total-row{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;}
+.cart-total-label{font-size:.85rem;color:#666;}
+.cart-total-val{font-size:1.3rem;font-weight:700;color:var(--black);}
+.cart-cta-area{padding:0 12px 12px;}
+.btn-mp{width:100%;padding:13px;background:var(--mp);color:white;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;margin-bottom:7px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-family:'DM Sans',sans-serif;}
+.btn-mp:hover{background:#0077b6;transform:translateY(-1px);}
+.btn-mp:disabled{background:#ccc;cursor:not-allowed;transform:none;}
+.pay-or{display:flex;align-items:center;gap:8px;padding:2px 0;margin-bottom:7px;}
+.pay-or hr{flex:1;border:none;border-top:1px solid #eee;}
+.pay-or span{font-size:.68rem;color:#bbb;}
+.btn-wa{width:100%;padding:13px;background:var(--wa);color:white;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;font-family:'DM Sans',sans-serif;}
+.btn-wa:hover{background:#1da851;transform:translateY(-1px);}
+.pay-badges{display:flex;justify-content:center;gap:5px;padding:8px 0 4px;flex-wrap:wrap;}
+.pay-badge{background:#f8f8f8;border:1px solid #eee;border-radius:5px;padding:3px 8px;font-size:.58rem;color:#888;}
+.mp-status{margin:0 0 8px;padding:10px 12px;border-radius:8px;font-size:.76rem;line-height:1.5;display:none;}
+.mp-status.loading{background:#e8f4fd;color:var(--blue);border:1px solid var(--mp);display:block;}
+.mp-status.error{background:var(--red-bg);color:var(--red);border:1px solid var(--red);display:block;}
+.mp-status.success{background:var(--green-bg);color:var(--green);border:1px solid var(--green);display:block;}
+.addr-area{padding:0 12px 12px;border-top:1px solid #eee;margin-top:6px;}
+.addr-area label{font-size:.76rem;font-weight:700;display:block;margin-bottom:5px;}
+.addr-area textarea{width:100%;height:64px;border:1.5px solid #e5e5e5;border-radius:8px;padding:8px;font-family:'DM Sans',sans-serif;font-size:.76rem;resize:vertical;outline:none;}
+.addr-area textarea:focus{border-color:var(--purple);}
+.btn-send-order{width:100%;margin-top:7px;padding:12px;background:var(--wa);color:white;border:none;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DM Sans',sans-serif;}
+.cart-trust{display:flex;justify-content:center;gap:14px;padding:8px 12px 14px;flex-wrap:wrap;}
+.ct-seal{display:flex;align-items:center;gap:4px;font-size:.58rem;color:#999;}
+
+/* WISHLIST */
+.wishlist-panel{display:none;padding:0 16px 80px;}
+.wishlist-panel.open{display:block;}
+
+/* ORDERS */
+.orders-panel{display:none;padding:0 16px 80px;}
+.orders-panel.open{display:block;}
+.order-card{background:white;border-radius:var(--radius);padding:14px;margin-bottom:10px;box-shadow:var(--shadow);}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.order-id{font-size:.76rem;font-weight:700;color:var(--purple);font-family:'JetBrains Mono',monospace;}
+.order-date{font-size:.62rem;color:#bbb;}
+.order-status{font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:10px;}
+.st-pending{background:#fef3c7;color:#92400e;}
+.st-sent{background:var(--green-bg);color:var(--green);}
+.order-items{font-size:.72rem;color:#555;margin-bottom:6px;line-height:1.5;}
+.order-total{font-size:.88rem;font-weight:700;color:var(--black);}
+.order-addr{font-size:.65rem;color:#888;margin-top:3px;}
+
+/* TRUST SECTION */
+.trust-section{margin:0 16px 16px;background:white;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);}
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.trust-item{display:flex;align-items:center;gap:8px;padding:8px;background:#fafafa;border-radius:8px;}
+.trust-item .t-i{font-size:1.2rem;flex-shrink:0;}
+.trust-item .t-d strong{display:block;font-size:.72rem;color:#222;font-weight:700;}
+.trust-item .t-d span{font-size:.6rem;color:#888;}
+
+/* FOOTER */
+.footer{background:var(--black);color:white;padding:28px 16px;margin-top:8px;}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:20px;}
+.footer-brand .fb-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;margin-bottom:6px;}
+.footer-brand p{font-size:.7rem;color:#555;max-width:200px;line-height:1.5;}
+.footer-links h5{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:#555;margin-bottom:10px;}
+.footer-links a{display:block;font-size:.76rem;color:#888;text-decoration:none;margin-bottom:6px;cursor:pointer;transition:.15s;}
+.footer-links a:hover{color:white;}
+.footer-bottom{border-top:1px solid #1e1e1e;padding-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-bottom p{font-size:.62rem;color:#444;}
+.footer-socials{display:flex;gap:8px;}
+.social-btn{width:30px;height:30px;background:#1e1e1e;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;transition:.15s;}
+.social-btn:hover{background:#2a2a2a;}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:24px;right:20px;width:52px;height:52px;background:var(--wa);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,.4);cursor:pointer;z-index:90;text-decoration:none;animation:waPulse 2.5s infinite;}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 28px rgba(37,211,102,.7);}}
+.wa-float:hover{transform:scale(1.08);}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee;padding:8px 0 12px;z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.06);}
+.bn-items{display:flex;justify-content:space-around;}
+.bn-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.58rem;color:#aaa;cursor:pointer;min-width:52px;transition:.15s;}
+.bn-item.active{color:var(--purple);}
+.bn-item .bn-icon{font-size:1.2rem;}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--black);color:white;padding:10px 20px;border-radius:30px;font-size:.78rem;font-weight:600;opacity:0;transition:.3s;z-index:9000;white-space:nowrap;pointer-events:none;display:flex;align-items:center;gap:7px;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ═══ ADMIN PANEL ═══ */
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;justify-content:center;align-items:center;}
+.admin-overlay.open{display:flex;}
+.admin-box{background:white;width:95%;max-width:720px;max-height:92vh;overflow-y:auto;border-radius:16px;display:flex;flex-direction:column;}
+.admin-head{background:var(--black);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:16px 16px 0 0;flex-shrink:0;position:sticky;top:0;z-index:5;}
+.admin-head h3{font-size:.95rem;font-weight:700;display:flex;align-items:center;gap:8px;}
+.admin-close{background:none;border:none;color:white;font-size:1.3rem;cursor:pointer;}
+.admin-tabs{display:flex;border-bottom:1px solid #eee;flex-shrink:0;overflow-x:auto;}
+.a-tab{flex:1;padding:12px 6px;font-size:.72rem;font-weight:700;background:none;border:none;cursor:pointer;color:#aaa;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.a-tab.active{color:var(--purple);border-bottom-color:var(--purple);}
+.admin-content{padding:16px;flex:1;}
+
+.a-tab-panel{display:none;}
+.a-tab-panel.active{display:block;}
+
+/* Products tab */
+.admin-search{width:100%;padding:9px 12px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:.78rem;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:10px;transition:.15s;}
+.admin-search:focus{border-color:var(--purple);}
+.admin-prod-list{max-height:300px;overflow-y:auto;margin-bottom:12px;}
+.ap-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #f0f0f0;border-radius:8px;margin-bottom:6px;background:#fafafa;}
+.ap-item img{width:44px;height:44px;object-fit:cover;border-radius:6px;background:#eee;flex-shrink:0;}
+.ap-meta{flex:1;min-width:0;}
+.ap-name{font-size:.72rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ap-price{font-size:.68rem;color:var(--purple);}
+.ap-cat{font-size:.6rem;color:#bbb;}
+.ap-toggle{display:flex;align-items:center;gap:4px;}
+.toggle{position:relative;width:32px;height:18px;}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-sl{position:absolute;cursor:pointer;inset:0;background:#ccc;border-radius:18px;transition:.3s;}
+.toggle-sl:before{content:'';position:absolute;width:14px;height:14px;left:2px;bottom:2px;background:white;border-radius:50%;transition:.3s;}
+.toggle input:checked+.toggle-sl{background:var(--green);}
+.toggle input:checked+.toggle-sl:before{transform:translateX(14px);}
+.ap-btns{display:flex;gap:4px;flex-shrink:0;}
+.btn-edit{background:var(--purple3);color:var(--purple);border:none;border-radius:6px;padding:5px 8px;font-size:.68rem;cursor:pointer;transition:.15s;}
+.btn-edit:hover{background:#ddd6fe;}
+.btn-del{background:var(--red-bg);color:var(--red);border:none;border-radius:6px;padding:5px 8px;font-size:.68rem;cursor:pointer;}
+
+/* Product Form */
+.prod-form{background:#fafafa;border:1px solid #eee;border-radius:10px;padding:14px;margin-top:10px;}
+.prod-form h5{font-size:.85rem;font-weight:700;margin-bottom:12px;color:#222;}
+.form-field{margin-bottom:10px;}
+.form-field label{font-size:.68rem;font-weight:700;color:#666;display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:8px 10px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:.78rem;font-family:'DM Sans',sans-serif;background:white;outline:none;transition:.15s;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--purple);}
+.form-field textarea{height:64px;resize:vertical;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.img-previews{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;}
+.img-prev-thumb{position:relative;width:56px;height:56px;}
+.img-prev-thumb img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid #eee;}
+.rem-img{position:absolute;top:-4px;right:-4px;background:var(--red);color:white;border:none;border-radius:50%;width:16px;height:16px;font-size:.55rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.btn-add-url{width:100%;padding:7px;background:var(--purple3);color:var(--purple);border:1px dashed var(--purple);border-radius:8px;font-size:.72rem;cursor:pointer;margin-top:4px;font-family:'DM Sans',sans-serif;}
+.btn-upload{width:100%;padding:7px;background:#e8f4fd;color:var(--blue);border:1px dashed var(--mp);border-radius:8px;font-size:.72rem;cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:5px;font-family:'DM Sans',sans-serif;}
+.tags-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+.tag-pill{background:var(--purple3);color:var(--purple);border-radius:20px;padding:3px 10px;font-size:.65rem;display:flex;align-items:center;gap:4px;}
+.tag-pill button{background:none;border:none;cursor:pointer;color:var(--red);font-size:.75rem;padding:0;line-height:1;}
+.tag-row{display:flex;gap:6px;margin-top:5px;}
+.tag-row input{flex:1;padding:7px 10px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:.76rem;font-family:'DM Sans',sans-serif;outline:none;}
+.btn-add-tag{background:var(--purple);color:white;border:none;border-radius:8px;padding:7px 12px;font-size:.72rem;cursor:pointer;}
+.btn-save-prod{width:100%;padding:11px;background:var(--purple);color:white;border:none;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer;margin-top:12px;font-family:'DM Sans',sans-serif;transition:.15s;}
+.btn-save-prod:hover{background:var(--purple2);}
+.btn-cancel-form{width:100%;padding:9px;background:#f0f0f0;color:#555;border:none;border-radius:8px;font-size:.8rem;cursor:pointer;margin-top:5px;font-family:'DM Sans',sans-serif;}
+
+/* Orders tab admin */
+.admin-order-card{border:1px solid #f0f0f0;border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+.aoc-head{display:flex;justify-content:space-between;margin-bottom:5px;}
+.aoc-id{font-size:.72rem;font-weight:700;color:var(--purple);font-family:'JetBrains Mono',monospace;}
+.aoc-date{font-size:.62rem;color:#bbb;}
+.aoc-items{font-size:.7rem;color:#555;margin-bottom:4px;}
+.aoc-total{font-size:.82rem;font-weight:700;color:var(--black);}
+.aoc-addr{font-size:.62rem;color:#888;margin-top:3px;}
+
+/* ═══ BANNERS TAB ═══ */
+.banner-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;}
+.banner-card{background:#fafafa;border:1px solid #eee;border-radius:10px;padding:12px;display:flex;gap:10px;align-items:flex-start;}
+.banner-card img{width:80px;height:50px;object-fit:cover;border-radius:6px;background:#e5e5e5;flex-shrink:0;}
+.banner-card-info{flex:1;min-width:0;}
+.banner-card-title{font-size:.78rem;font-weight:700;color:#222;margin-bottom:2px;}
+.banner-card-sub{font-size:.65rem;color:#888;}
+.banner-card-btns{display:flex;flex-direction:column;gap:4px;flex-shrink:0;}
+.btn-banner-edit{background:var(--purple3);color:var(--purple);border:none;border-radius:6px;padding:5px 9px;font-size:.68rem;cursor:pointer;}
+.btn-banner-del{background:var(--red-bg);color:var(--red);border:none;border-radius:6px;padding:5px 9px;font-size:.68rem;cursor:pointer;}
+.banner-form{background:#fafafa;border:1px solid #eee;border-radius:10px;padding:14px;margin-top:10px;}
+.banner-form h5{font-size:.85rem;font-weight:700;margin-bottom:12px;}
+.banner-preview-wrap{position:relative;background:var(--black);border-radius:8px;overflow:hidden;margin-bottom:10px;min-height:100px;}
+.banner-preview-wrap img{width:100%;height:120px;object-fit:cover;opacity:.6;display:block;}
+.banner-preview-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.8),rgba(0,0,0,.3));display:flex;flex-direction:column;justify-content:center;padding:14px;}
+.banner-preview-tag{font-size:.55rem;letter-spacing:2px;color:var(--purple);font-weight:700;margin-bottom:3px;text-transform:uppercase;}
+.banner-preview-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:white;line-height:1;letter-spacing:1px;}
+.banner-preview-sub{font-size:.7rem;color:rgba(255,255,255,.7);margin-top:3px;}
+.btn-add-banner{width:100%;padding:11px;background:var(--black);color:white;border:none;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;}
+.banner-bg-options{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.banner-bg-opt{width:32px;height:32px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:.15s;}
+.banner-bg-opt.sel{border-color:var(--purple);transform:scale(1.1);}
+.btn-action-sel{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.btn-action-chip{padding:6px 12px;border:1.5px solid #e5e5e5;border-radius:20px;font-size:.72rem;cursor:pointer;background:white;font-family:'DM Sans',sans-serif;transition:.15s;}
+.btn-action-chip.sel{background:var(--black);color:white;border-color:var(--black);}
+
+/* Config tab */
+.config-section{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #f0f0f0;}
+.config-section h5{font-size:.82rem;font-weight:700;margin-bottom:8px;color:#333;}
+.config-section label{font-size:.7rem;color:#666;display:block;margin-bottom:4px;}
+.config-row{display:flex;gap:6px;}
+.config-row input{flex:1;padding:8px 10px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:.76rem;font-family:'JetBrains Mono',monospace;outline:none;transition:.15s;}
+.config-row input:focus{border-color:var(--purple);}
+.btn-config-save{padding:8px 14px;background:var(--purple);color:white;border:none;border-radius:8px;font-size:.76rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.config-hint{font-size:.62rem;color:#aaa;margin-top:4px;line-height:1.4;}
+.config-hint a{color:var(--mp);}
+.btn-danger{width:100%;padding:9px;background:var(--red-bg);color:var(--red);border:1px solid var(--red);border-radius:8px;font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* ADMIN LOGIN */
+.admin-login-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3000;justify-content:center;align-items:center;}
+.admin-login-overlay.open{display:flex;}
+.admin-login-box{background:white;border-radius:16px;padding:32px 28px;width:90%;max-width:320px;text-align:center;}
+.admin-login-box .al-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--black);margin-bottom:4px;}
+.admin-login-box h4{font-size:.82rem;color:#888;margin-bottom:20px;font-weight:400;}
+.admin-login-box input{width:100%;padding:11px;margin-bottom:8px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:.9rem;text-align:center;letter-spacing:2px;font-family:'DM Sans',sans-serif;outline:none;transition:.15s;}
+.admin-login-box input:focus{border-color:var(--purple);}
+.btn-admin-login{width:100%;padding:12px;background:var(--black);color:white;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s;margin-bottom:8px;}
+.btn-admin-login:hover{background:var(--dark2);}
+.admin-login-err{color:var(--red);font-size:.72rem;margin-top:4px;display:none;}
+.btn-cancel-login{background:none;border:none;color:#aaa;font-size:.76rem;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px;}
+.lockout-msg{font-size:.7rem;color:var(--red);background:var(--red-bg);padding:8px;border-radius:6px;margin-bottom:8px;display:none;}
+
+/* USER AUTH */
+.auth-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:1500;justify-content:center;align-items:center;}
+.auth-overlay.open{display:flex;}
+.auth-box{background:white;border-radius:16px;padding:28px 24px;width:90%;max-width:340px;position:relative;}
+.auth-box h2{font-size:1rem;font-weight:700;margin-bottom:16px;}
+.auth-box input{width:100%;padding:10px 12px;margin-bottom:8px;border:1.5px solid #e5e5e5;border-radius:8px;font-size:.88rem;font-family:'DM Sans',sans-serif;outline:none;transition:.15s;}
+.auth-box input:focus{border-color:var(--purple);}
+.btn-auth{width:100%;padding:12px;background:var(--black);color:white;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-logout{margin-top:6px;background:#f0f0f0;color:#555 !important;}
+.auth-err{color:var(--red);font-size:.72rem;margin-top:5px;display:none;}
+
+/* POLICY MODAL */
+.policy-box{background:white;max-width:440px;width:95%;border-radius:16px;padding:26px;max-height:80vh;overflow-y:auto;position:relative;}
+.policy-box h3{font-size:1rem;font-weight:700;margin-bottom:14px;}
+.policy-box h4{font-size:.85rem;font-weight:700;margin:14px 0 4px;color:#333;}
+.policy-box p{font-size:.76rem;color:#555;line-height:1.65;margin-bottom:8px;}
+
+/* RESPONSIVE */
+@media(max-width:767px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .topbar{display:flex;}
+  .bottom-nav{display:block;}
+  .wa-float{bottom:76px;}
+  .toast{bottom:100px;}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:0 10px 90px;}
+  .hero{margin:10px;}
+  .hero-content{padding:24px 20px;}
+  .hero-title{font-size:2rem;}
+  .promo-strip{margin:0 10px 10px;}
+  .trust-bar{margin:0 10px 10px;}
+  .section-head{padding:4px 10px 10px;}
+  .filters{padding:0 10px 12px;}
+  .price-filter{padding:0 10px 12px;}
+  .trust-section{margin:0 10px 10px;}
+  .footer{padding:20px 12px;}
+  .admin-box{max-width:100%;border-radius:16px 16px 0 0;max-height:95vh;}
+  .admin-overlay{align-items:flex-end;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(min-width:768px) and (max-width:1199px){
+  :root{--sidebar:220px;}
+  .products-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(min-width:1200px){
+  .products-grid{grid-template-columns:repeat(4,1fr);}
+  .card-img-wrap img{height:220px;}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE TOPBAR -->
+<div class="topbar" id="topbar">
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  <div class="logo-small" id="mobileLogoClick" onclick="handleMobileLogoClick()">WB</div>
+  <div class="topbar-search">
+    <span>🔍</span>
+    <input type="search" placeholder="Buscar produtos..." oninput="handleSearch(this.value)">
+  </div>
+  <div class="topbar-icon" onclick="openCart()">
+    🛒
+    <span class="cart-count" id="cartCountMobile">0</span>
+  </div>
+  <div class="topbar-icon" onclick="openAuth()">👤</div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo" id="sidebarLogo" onclick="handleLogoClick()">
+      <img src="https://i.postimg.cc/nVBKPgWs/Chat-GPT-Image-3-de-mai-de-2026-22-07-22.png" alt="WB" onerror="this.style.display='none'">
+      <span class="brand">WB IMPORTS</span>
+      <span class="tagline">Moda Masculina Streetwear</span>
+    </div>
+    <!-- Indicador de cliques secreto (discreto) -->
+    <div class="logo-click-hint" id="clickHint">
+      <div class="logo-click-dot" id="cd1"></div>
+      <div class="logo-click-dot" id="cd2"></div>
+      <div class="logo-click-dot" id="cd3"></div>
+      <div class="logo-click-dot" id="cd4"></div>
+      <div class="logo-click-dot" id="cd5"></div>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="search" placeholder="🔍 Buscar produtos..." oninput="handleSearch(this.value)" id="desktopSearch">
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-title">Navegação</div>
+      <div class="sidebar-item active" id="nav-home" onclick="setPage('home')"><span class="icon">🏠</span> Início</div>
+      <div class="sidebar-item" id="nav-wishlist" onclick="setPage('wishlist')"><span class="icon">❤️</span> Favoritos <span class="count" id="wishlistCount">0</span></div>
+      <div class="sidebar-item" id="nav-orders" onclick="setPage('orders')"><span class="icon">📦</span> Meus Pedidos</div>
+      <div class="sidebar-item" onclick="openCart()"><span class="icon">🛒</span> Carrinho <span class="count" id="cartCountSidebar">0</span></div>
+
+      <div class="sidebar-section-title" style="margin-top:8px;">Categorias</div>
+      <div class="sidebar-item" id="nav-todas" onclick="filterCat('todas','nav-todas')"><span class="icon">🏠</span> Todos</div>
+      <div class="sidebar-item" id="nav-camisas" onclick="filterCat('camisas','nav-camisas')"><span class="icon">👕</span> Camisas</div>
+      <div class="sidebar-item" id="nav-bermudas" onclick="filterCat('bermudas','nav-bermudas')"><span class="icon">🩳</span> Bermudas</div>
+      <div class="sidebar-item" id="nav-calcas" onclick="filterCat('calcas','nav-calcas')"><span class="icon">👖</span> Calças</div>
+      <div class="sidebar-item" id="nav-conjuntos" onclick="filterCat('conjuntos','nav-conjuntos')"><span class="icon">🧥</span> Conjuntos</div>
+      <div class="sidebar-item" id="nav-acessorios" onclick="filterCat('acessorios','nav-acessorios')"><span class="icon">⌚</span> Acessórios</div>
+      <div class="sidebar-item" id="nav-perfumes" onclick="filterCat('perfumes','nav-perfumes')"><span class="icon">🧴</span> Perfumes</div>
+      <div class="sidebar-item" id="nav-moletom" onclick="filterCat('moletom','nav-moletom')"><span class="icon">🧥</span> Moletom</div>
+      <div class="sidebar-item" id="nav-tenis" onclick="filterCat('tenis','nav-tenis')"><span class="icon">👟</span> Tênis</div>
+      <div class="sidebar-item" id="nav-bones" onclick="filterCat('bones','nav-bones')"><span class="icon">🧢</span> Bonés</div>
+
+      <div class="sidebar-section-title" style="margin-top:8px;">Suporte</div>
+      <div class="sidebar-item" onclick="openPolicy()"><span class="icon">🔄</span> Política de Troca</div>
+      <div class="sidebar-item" onclick="window.open('https://wa.me/5517991874140','_blank')"><span class="icon">💬</span> WhatsApp</div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="openAuth()">
+        <div class="user-avatar" id="userAvatarSidebar">?</div>
+        <div>
+          <div class="user-name" id="userNameSidebar">Entrar</div>
+          <div class="user-sub" id="userSubSidebar">Acesse sua conta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div id="page-home">
+      <!-- HERO (gerado dinamicamente) -->
+      <div class="hero">
+        <div class="hero-slides" id="heroSlides"></div>
+        <button class="hero-arrow left" onclick="moveHero(-1)">❮</button>
+        <button class="hero-arrow right" onclick="moveHero(1)">❯</button>
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+
+      <!-- PROMO TIMER -->
+      <div class="promo-strip">
+        <div class="promo-left">
+          <strong>⚡ Ofertas do Dia</strong>
+          <span>Aproveite antes que acabe!</span>
+        </div>
+        <div class="timer">
+          <div class="timer-unit"><span class="n" id="tH">00</span><span class="l">hrs</span></div>
+          <div class="timer-unit"><span class="n" id="tM">00</span><span class="l">min</span></div>
+          <div class="timer-unit"><span class="n" id="tS">00</span><span class="l">seg</span></div>
+        </div>
+      </div>
+
+      <!-- TRUST BAR -->
+      <div class="trust-bar" onclick="openPolicy()">
+        <span class="t-icon">🔄</span>
+        <div class="t-text">
+          <strong>Política de Troca e Devolução</strong>
+          <span>Satisfação garantida · 30 dias para trocar</span>
+        </div>
+        <span class="t-arrow">›</span>
+      </div>
+
+      <!-- FILTERS -->
+      <div class="section-head">
+        <div class="sh-left">
+          <h2 id="pageTitle">Produtos em Destaque</h2>
+          <div class="sh-sub" id="pageSubtitle"></div>
+        </div>
+        <span class="sh-link" onclick="resetFilters()">Limpar filtros</span>
+      </div>
+
+      <div class="filters" id="filterChips">
+        <button class="filter-btn active" data-cat="todas" onclick="filterCat('todas',null,this)">🏠 Todos</button>
+        <button class="filter-btn" data-cat="camisas" onclick="filterCat('camisas',null,this)">👕 Camisas</button>
+        <button class="filter-btn" data-cat="bermudas" onclick="filterCat('bermudas',null,this)">🩳 Bermudas</button>
+        <button class="filter-btn" data-cat="calcas" onclick="filterCat('calcas',null,this)">👖 Calças</button>
+        <button class="filter-btn" data-cat="conjuntos" onclick="filterCat('conjuntos',null,this)">🧥 Conjuntos</button>
+        <button class="filter-btn" data-cat="acessorios" onclick="filterCat('acessorios',null,this)">⌚ Acessórios</button>
+        <button class="filter-btn" data-cat="perfumes" onclick="filterCat('perfumes',null,this)">🧴 Perfumes</button>
+        <button class="filter-btn" data-cat="moletom" onclick="filterCat('moletom',null,this)">🧥 Moletom</button>
+        <button class="filter-btn" data-cat="tenis" onclick="filterCat('tenis',null,this)">👟 Tênis</button>
+        <button class="filter-btn" data-cat="bones" onclick="filterCat('bones',null,this)">🧢 Bonés</button>
+      </div>
+
+      <div class="price-filter">
+        <label>Preço máx:</label>
+        <input type="range" min="0" max="500" value="500" id="priceRange" oninput="priceFilter(this.value)">
+        <span class="price-val" id="priceVal">Até R$ 500</span>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- TRUST SECTION -->
+      <div class="trust-section">
+        <div class="section-head" style="padding:0 0 12px;">
+          <h2>Por que comprar conosco?</h2>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item"><span class="t-i">🔒</span><div class="t-d"><strong>Compra Segura</strong><span>Dados criptografados</span></div></div>
+          <div class="trust-item"><span class="t-i">🔄</span><div class="t-d"><strong>30 dias p/ trocar</strong><span>Satisfação garantida</span></div></div>
+          <div class="trust-item"><span class="t-i">💳</span><div class="t-d"><strong>Parcelamento</strong><span>Em até 12x</span></div></div>
+          <div class="trust-item"><span class="t-i">🚚</span><div class="t-d"><strong>Frete para todo BR</strong><span>Consulte no WhatsApp</span></div></div>
+          <div class="trust-item"><span class="t-i">📱</span><div class="t-d"><strong>WhatsApp</strong><span>Atendimento rápido</span></div></div>
+          <div class="trust-item"><span class="t-i">✅</span><div class="t-d"><strong>Qualidade Premium</strong><span>Produtos selecionados</span></div></div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="fb-logo">WB IMPORTS 🛍️</div>
+            <p>Moda masculina streetwear com qualidade e estilo urbano.</p>
+          </div>
+          <div class="footer-links">
+            <h5>Links</h5>
+            <a onclick="openPolicy()">Política de Troca</a>
+            <a href="https://wa.me/5517991874140" target="_blank">Fale Conosco</a>
+            <a onclick="setPage('orders')">Meus Pedidos</a>
+          </div>
+          <div class="footer-links">
+            <h5>Categorias</h5>
+            <a onclick="filterCat('camisas',null)">Camisas</a>
+            <a onclick="filterCat('bones',null)">Bonés</a>
+            <a onclick="filterCat('bermudas',null)">Bermudas</a>
+            <a onclick="filterCat('acessorios',null)">Acessórios</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 WB IMPORTS · Todos os direitos reservados</p>
+          <div class="footer-socials">
+            <div class="social-btn" onclick="window.open('https://wa.me/5517991874140','_blank')">💬</div>
+            <div class="social-btn">📸</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WISHLIST -->
+    <div class="wishlist-panel" id="page-wishlist">
+      <div class="section-head">
+        <div class="sh-left"><h2>Favoritos ❤️</h2><div class="sh-sub" id="wishlistSub"></div></div>
+      </div>
+      <div class="products-grid" id="wishlistGrid"></div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="orders-panel" id="page-orders">
+      <div class="section-head">
+        <div class="sh-left"><h2>Meus Pedidos 📦</h2><div class="sh-sub">Histórico completo de compras</div></div>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="gallery">
+      <img class="gallery-main" id="galMain" src="" alt="" onclick="openZoom()">
+      <button class="gal-arrow prev gallery-arrows" id="galPrev" onclick="navGallery(-1)">❮</button>
+      <button class="gal-arrow next gallery-arrows" id="galNext" onclick="navGallery(1)">❯</button>
+    </div>
+    <div class="gallery-dots" id="galDots"></div>
+    <div class="gallery-thumbs" id="galThumbs"></div>
+    <div class="prod-details">
+      <h2 class="prod-title" id="mName"></h2>
+      <div class="prod-rating">
+        <span class="stars" id="mStars">★★★★★</span>
+        <span class="rating-count" id="mRatingCount"></span>
+        <span style="font-size:.6rem;color:#bbb;margin-left:4px;" id="mSold"></span>
+      </div>
+      <div class="prod-price-block">
+        <span class="prod-price" id="mPrice"></span>
+        <span class="prod-old" id="mOld"></span>
+        <span class="prod-disc" id="mDisc"></span>
+        <div class="prod-install" id="mInstall"></div>
+        <div class="prod-sku" id="mSku"></div>
+      </div>
+      <div class="prod-desc" id="mDesc"></div>
+      <div class="option-group" id="mColorGroup" style="display:none;">
+        <label class="option-label">Cor: <span id="mColorTxt"></span></label>
+        <div class="option-chips" id="mColorOpts"></div>
+      </div>
+      <div class="option-group">
+        <label class="option-label">Tamanho: <span id="mSizeTxt"></span></label>
+        <div class="option-chips" id="mSizeOpts"></div>
+        <div class="size-note" id="mSizeNote"></div>
+      </div>
+      <div class="qty-row">
+        <label>Quantidade:</label>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-val" id="mQty">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <button class="btn-add-cart" onclick="addToCart()">🛒 Adicionar ao Carrinho</button>
+      <button class="btn-wishlist-prod" onclick="toggleWishlistModal()">❤️ Adicionar aos Favoritos</button>
+      <button class="btn-share-prod" onclick="shareProduct()">📤 Compartilhar produto</button>
+      <p class="guarantee-line" id="mGuarantee"></p>
+      <div class="reviews-section">
+        <div class="reviews-header">
+          <h4>Avaliações</h4>
+          <span class="avg-badge" id="mAvgBadge"></span>
+        </div>
+        <div id="mReviews"></div>
+        <div class="add-review">
+          <h5>Deixe sua avaliação:</h5>
+          <div class="review-form">
+            <input id="rvName" placeholder="Seu nome">
+            <select id="rvStars">
+              <option value="5">★★★★★ Excelente</option>
+              <option value="4">★★★★☆ Muito bom</option>
+              <option value="3">★★★☆☆ Bom</option>
+              <option value="2">★★☆☆☆ Regular</option>
+              <option value="1">★☆☆☆☆ Ruim</option>
+            </select>
+            <textarea id="rvComment" placeholder="Seu comentário..."></textarea>
+            <button class="btn-review" onclick="submitReview()">Enviar avaliação</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ZOOM -->
+<div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+  <img id="zoomImg" src="" alt="">
+  <button class="zoom-close" onclick="closeZoom()">×</button>
+</div>
+
+<!-- POLICY MODAL -->
+<div class="modal-overlay" id="policyModal" onclick="if(event.target===this)closePolicyModal()">
+  <div class="policy-box">
+    <button class="modal-close" onclick="closePolicyModal()">×</button>
+    <h3>🔄 Política de Troca e Devolução</h3>
+    <h4>Prazo para Troca</h4>
+    <p>Você tem até <strong>30 dias</strong> após o recebimento do produto para solicitar a troca ou devolução, conforme o Código de Defesa do Consumidor.</p>
+    <h4>Como Solicitar</h4>
+    <p>Entre em contato pelo nosso WhatsApp informando seu pedido e o motivo da devolução. Nossa equipe responderá em até 24 horas.</p>
+    <h4>Condições</h4>
+    <p>O produto deve ser devolvido na embalagem original, sem sinais de uso, com etiquetas e acessórios. Produtos com defeito de fabricação têm troca garantida sem custo.</p>
+    <h4>Reembolso</h4>
+    <p>Após análise, o reembolso é processado em até 7 dias úteis via mesmo método de pagamento original.</p>
+    <h4>Frete</h4>
+    <p>Em caso de defeito de fabricação, o frete de devolução é por nossa conta. Em trocas por preferência, o custo de envio é do cliente.</p>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>🛒 Seu Carrinho</h3>
+    <button class="cart-close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <span class="ce-icon">🛒</span>
+      Seu carrinho está vazio<br>
+      <span style="font-size:.72rem;color:#ccc;">Adicione produtos para continuar</span>
+    </div>
+  </div>
+  <div id="cartFooter" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total do pedido</span>
+      <span class="cart-total-val">R$ <span id="cartTotalVal">0,00</span></span>
+    </div>
+    <div class="cart-cta-area">
+      <div class="mp-status" id="mpStatus"></div>
+      <button class="btn-mp" id="btnMP" onclick="payMP()">💳 Pagar com Mercado Pago</button>
+      <div class="pay-badges">
+        <span class="pay-badge">💳 Crédito</span>
+        <span class="pay-badge">💳 Débito</span>
+        <span class="pay-badge">📱 PIX</span>
+        <span class="pay-badge">📄 Boleto</span>
+      </div>
+      <div class="pay-or"><hr><span>ou</span><hr></div>
+      <button class="btn-wa" onclick="showAddressField()">💬 Finalizar via WhatsApp</button>
+      <div class="addr-area" id="addrArea" style="display:none;">
+        <label>📍 Endereço de entrega:</label>
+        <textarea id="addrInput" placeholder="Rua, número, bairro, cidade - Estado, CEP"></textarea>
+        <button class="btn-send-order" onclick="sendWhatsApp()">💬 Enviar Pedido</button>
+      </div>
+    </div>
+    <div class="cart-trust">
+      <div class="ct-seal">🔒 Compra Segura</div>
+      <div class="ct-seal">🛡️ Dados Protegidos</div>
+      <div class="ct-seal">✅ Garantia WB</div>
+    </div>
+  </div>
+</div>
+
+<!-- USER AUTH -->
+<div class="auth-overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
+  <div class="auth-box">
+    <button class="modal-close" onclick="closeAuth()">×</button>
+    <h2 id="authTitle">🔐 Entrar na conta</h2>
+    <div id="authLoginForm">
+      <input type="text" id="authName" placeholder="Nome de usuário">
+      <input type="password" id="authPass" placeholder="Senha">
+      <button class="btn-auth" onclick="doLogin()">Entrar</button>
+      <p class="auth-err" id="authErr"></p>
+      <p style="font-size:.62rem;color:#bbb;margin-top:8px;text-align:center;">Use qualquer nome e senha para testar</p>
+    </div>
+    <div id="authLoggedForm" style="display:none;">
+      <p style="margin-bottom:12px;font-size:.88rem;">Logado como: <strong id="authLoggedName"></strong></p>
+      <button class="btn-auth" onclick="setPage('orders');closeAuth()">📦 Meus Pedidos</button>
+      <button class="btn-auth btn-logout" onclick="doLogout()" style="margin-top:6px;">Sair da conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="admin-login-overlay" id="adminLoginOverlay">
+  <div class="admin-login-box">
+    <div class="al-logo">WB IMPORTS</div>
+    <h4>Acesso administrativo</h4>
+    <div class="lockout-msg" id="lockoutMsg"></div>
+    <input type="text" id="adminUser" placeholder="Usuário" autocomplete="off">
+    <input type="password" id="adminPass" placeholder="Senha" onkeydown="if(event.key==='Enter')doAdminLogin()">
+    <button class="btn-admin-login" onclick="doAdminLogin()">Entrar no painel</button>
+    <p class="admin-login-err" id="adminLoginErr"></p>
+    <button class="btn-cancel-login" onclick="closeAdminLogin()">Cancelar</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <div class="admin-head">
+      <h3>⚙️ Painel Administrativo</h3>
+      <button class="admin-close" onclick="closeAdmin()">×</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="a-tab active" onclick="switchAdminTab('tabProds',this)">📦 Produtos</button>
+      <button class="a-tab" onclick="switchAdminTab('tabBanners',this)">🖼️ Banners</button>
+      <button class="a-tab" onclick="switchAdminTab('tabOrders',this)">📋 Pedidos</button>
+      <button class="a-tab" onclick="switchAdminTab('tabConfig',this)">🔑 Config</button>
+    </div>
+    <div class="admin-content">
+
+      <!-- PRODUCTS TAB -->
+      <div class="a-tab-panel active" id="tabProds">
+        <input class="admin-search" id="adminSearch" placeholder="🔍 Buscar produto..." oninput="renderAdminProds()">
+        <div class="admin-prod-list" id="adminProdList"></div>
+        <button class="btn-save-prod" style="background:var(--black);" onclick="openProdForm(null)">+ Novo Produto</button>
+        <div class="prod-form" id="prodForm" style="display:none;">
+          <h5 id="prodFormTitle">➕ Novo Produto</h5>
+          <div class="form-field"><label>Nome *</label><input id="pfName" placeholder="Ex: Camisa Jordan Preta"></div>
+          <div class="form-row">
+            <div class="form-field"><label>Preço (R$) *</label><input id="pfPrice" type="number" step="0.01" placeholder="69.90"></div>
+            <div class="form-field"><label>Preço Antigo</label><input id="pfOldPrice" type="number" step="0.01" placeholder="Opcional"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Parcelas</label><input id="pfInstall" placeholder="12x R$ 6,88"></div>
+            <div class="form-field"><label>SKU</label><input id="pfSku" placeholder="WB-001"></div>
+          </div>
+          <div class="form-field"><label>Categoria *</label>
+            <select id="pfCat">
+              <option value="camisas">👕 Camisas</option>
+              <option value="bermudas">🩳 Bermudas</option>
+              <option value="calcas">👖 Calças</option>
+              <option value="conjuntos">🧥 Conjuntos</option>
+              <option value="acessorios">⌚ Acessórios</option>
+              <option value="perfumes">🧴 Perfumes</option>
+              <option value="moletom">🧥 Moletom</option>
+              <option value="tenis">👟 Tênis</option>
+              <option value="bones">🧢 Bonés</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Descrição</label><textarea id="pfDesc" placeholder="Descreva o produto..."></textarea></div>
+          <div class="form-row">
+            <div class="form-field"><label>Garantia</label><input id="pfGuarantee" placeholder="Garantia do vendedor: 30 dias"></div>
+            <div class="form-field"><label>Qtd Vendidos</label><input id="pfSold" placeholder="500+"></div>
+          </div>
+          <div class="form-field"><label>📷 Imagens</label>
+            <div class="img-previews" id="pfImgPrev"></div>
+            <input id="pfImgUrl" placeholder="Cole a URL da imagem" style="margin-top:4px;">
+            <button class="btn-add-url" onclick="pfAddImgUrl()">+ Adicionar URL</button>
+            <input type="file" id="pfImgFile" accept="image/*" multiple style="display:none;" onchange="pfHandleFile(this)">
+            <button class="btn-upload" onclick="document.getElementById('pfImgFile').click()">📤 Selecionar do Dispositivo</button>
+          </div>
+          <div class="form-field"><label>🎨 Cores</label>
+            <div class="tags-wrap" id="pfColorTags"></div>
+            <div class="tag-row"><input id="pfColorIn" placeholder="Ex: Preto"><button class="btn-add-tag" onclick="pfAddTag('color')">+</button></div>
+          </div>
+          <div class="form-field"><label>📏 Tamanhos</label>
+            <div class="tags-wrap" id="pfSizeTags"></div>
+            <div class="tag-row"><input id="pfSizeIn" placeholder="Ex: P, M, G"><button class="btn-add-tag" onclick="pfAddTag('size')">+</button></div>
+          </div>
+          <div class="form-row">
+            <div class="form-field"><label>Obs. Tamanho</label><input id="pfSizeNote" placeholder="Modelagem slim"></div>
+            <div class="form-field"><label>Badge</label>
+              <select id="pfBadge"><option value="new">Novo</option><option value="hot">Hot</option><option value="sale">Oferta</option><option value="">Nenhum</option></select>
+            </div>
+          </div>
+          <div class="form-field"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="pfOutOfStock" style="width:auto;"> Marcar como esgotado</label></div>
+          <input type="hidden" id="pfEditId">
+          <button class="btn-save-prod" onclick="saveProd()">💾 Salvar Produto</button>
+          <button class="btn-cancel-form" onclick="closeProdForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- BANNERS TAB -->
+      <div class="a-tab-panel" id="tabBanners">
+        <p style="font-size:.72rem;color:#888;margin-bottom:10px;">Gerencie os banners do carrossel principal da loja.</p>
+        <div class="banner-list" id="bannerList"></div>
+        <button class="btn-add-banner" onclick="openBannerForm(null)">+ Novo Banner</button>
+
+        <div class="banner-form" id="bannerForm" style="display:none;margin-top:14px;">
+          <h5 id="bannerFormTitle">➕ Novo Banner</h5>
+
+          <!-- Preview ao vivo -->
+          <p style="font-size:.68rem;color:#888;margin-bottom:6px;">Pré-visualização:</p>
+          <div class="banner-preview-wrap" id="bannerPreviewWrap">
+            <img id="bannerPreviewImg" src="" alt="" onerror="this.style.display='none'" style="display:none;">
+            <div class="banner-preview-overlay">
+              <div class="banner-preview-tag" id="bpTag">TAG</div>
+              <div class="banner-preview-title" id="bpTitle">TÍTULO</div>
+              <div class="banner-preview-sub" id="bpSub">Subtítulo do banner</div>
+            </div>
+          </div>
+
+          <div class="form-field" style="margin-top:10px;">
+            <label>🏷️ Tag (ex: Nova Coleção 2026)</label>
+            <input id="bfTag" placeholder="Nova Coleção 2026" oninput="updateBannerPreview()">
+          </div>
+          <div class="form-field">
+            <label>📝 Título principal *</label>
+            <input id="bfTitle" placeholder="Street Style" oninput="updateBannerPreview()">
+          </div>
+          <div class="form-field">
+            <label>✏️ Subtítulo</label>
+            <input id="bfSub" placeholder="Descrição curta do banner" oninput="updateBannerPreview()">
+          </div>
+          <div class="form-field">
+            <label>🔘 Texto do botão</label>
+            <input id="bfBtn" placeholder="Ver coleção →">
+          </div>
+          <div class="form-field">
+            <label>🔗 Ação do botão</label>
+            <select id="bfAction">
+              <option value="camisas">Ir para Camisas</option>
+              <option value="bermudas">Ir para Bermudas</option>
+              <option value="bones">Ir para Bonés</option>
+              <option value="calcas">Ir para Calças</option>
+              <option value="acessorios">Ir para Acessórios</option>
+              <option value="perfumes">Ir para Perfumes</option>
+              <option value="moletom">Ir para Moletom</option>
+              <option value="tenis">Ir para Tênis</option>
+              <option value="conjuntos">Ir para Conjuntos</option>
+              <option value="todas">Ver todos</option>
+              <option value="whatsapp">Abrir WhatsApp</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>🖼️ Imagem de fundo (URL)</label>
+            <input id="bfImg" placeholder="https://..." oninput="updateBannerPreview()">
+            <input type="file" id="bfImgFile" accept="image/*" style="display:none;" onchange="bfHandleFile(this)">
+            <button class="btn-upload" style="margin-top:6px;" onclick="document.getElementById('bfImgFile').click()">📤 Ou selecionar do dispositivo</button>
+          </div>
+          <div class="form-field">
+            <label>🎨 Cor de fundo (se sem imagem)</label>
+            <div class="banner-bg-options" id="bannerBgOptions">
+              <div class="banner-bg-opt sel" style="background:linear-gradient(135deg,#0a0a0a,#1a1a2e)" data-bg="linear-gradient(135deg,#0a0a0a,#1a1a2e)" onclick="selectBannerBg(this)" title="Preto Azul"></div>
+              <div class="banner-bg-opt" style="background:linear-gradient(135deg,#0f0f0f,#2d1a50)" data-bg="linear-gradient(135deg,#0f0f0f,#2d1a50)" onclick="selectBannerBg(this)" title="Preto Roxo"></div>
+              <div class="banner-bg-opt" style="background:linear-gradient(135deg,#0f0f0f,#1a3a2a)" data-bg="linear-gradient(135deg,#0f0f0f,#1a3a2a)" onclick="selectBannerBg(this)" title="Preto Verde"></div>
+              <div class="banner-bg-opt" style="background:linear-gradient(135deg,#1a0a0a,#3a1010)" data-bg="linear-gradient(135deg,#1a0a0a,#3a1010)" onclick="selectBannerBg(this)" title="Preto Vermelho"></div>
+              <div class="banner-bg-opt" style="background:linear-gradient(135deg,#0a0a1a,#1a2a4a)" data-bg="linear-gradient(135deg,#0a0a1a,#1a2a4a)" onclick="selectBannerBg(this)" title="Azul Escuro"></div>
+              <div class="banner-bg-opt" style="background:linear-gradient(135deg,#111,#333)" data-bg="linear-gradient(135deg,#111,#333)" onclick="selectBannerBg(this)" title="Cinza"></div>
+            </div>
+          </div>
+          <input type="hidden" id="bfEditId">
+          <input type="hidden" id="bfSelectedBg" value="linear-gradient(135deg,#0a0a0a,#1a1a2e)">
+          <button class="btn-save-prod" onclick="saveBanner()">💾 Salvar Banner</button>
+          <button class="btn-cancel-form" onclick="closeBannerForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div class="a-tab-panel" id="tabOrders">
+        <div id="adminOrdersList"></div>
+        <div style="display:flex;gap:6px;margin-top:10px;">
+          <button onclick="exportOrders()" style="flex:1;padding:9px;background:var(--black);color:white;border:none;border-radius:8px;font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;">📥 Exportar JSON</button>
+          <button onclick="if(confirm('Limpar todos os pedidos?')){localStorage.removeItem('wb_orders');renderAdminOrders();}" style="flex:1;padding:9px;background:var(--red-bg);color:var(--red);border:1px solid var(--red);border-radius:8px;font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;">🗑️ Limpar</button>
+        </div>
+      </div>
+
+      <!-- CONFIG TAB -->
+      <div class="a-tab-panel" id="tabConfig">
+        <div class="config-section">
+          <h5>🔑 Mercado Pago</h5>
+          <label>Access Token:</label>
+          <div class="config-row">
+            <input type="password" id="mpToken" placeholder="APP_USR-...">
+            <button class="btn-config-save" onclick="saveToken()">Salvar</button>
+          </div>
+          <p class="config-hint">Obtenha em: <a href="https://www.mercadopago.com.br/developers/panel" target="_blank">mercadopago.com.br/developers</a></p>
+        </div>
+        <div class="config-section">
+          <h5>🔐 Credenciais Admin</h5>
+          <div class="form-field"><label>Usuário admin</label><input type="text" id="cfgAdminUser" placeholder="admin"></div>
+          <div class="form-field"><label>Nova senha</label><input type="password" id="cfgAdminPass" placeholder="mínimo 6 caracteres"></div>
+          <button class="btn-config-save" onclick="saveAdminCreds()" style="width:100%;margin-top:4px;">Atualizar credenciais</button>
+          <p class="config-hint">⚠️ Guarde bem as novas credenciais antes de salvar.</p>
+        </div>
+        <div class="config-section" style="border:none;">
+          <h5>⚠️ Área de Risco</h5>
+          <button class="btn-danger" onclick="resetProds()" style="margin-bottom:6px;">🗑️ Restaurar produtos padrão</button>
+          <button class="btn-danger" onclick="resetBanners()">🗑️ Restaurar banners padrão</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="bn-items">
+    <div class="bn-item active" id="bn-home" onclick="setPage('home')"><div class="bn-icon">🏠</div>Início</div>
+    <div class="bn-item" id="bn-wishlist" onclick="setPage('wishlist')"><div class="bn-icon">❤️</div>Favoritos</div>
+    <div class="bn-item" onclick="openCart()"><div class="bn-icon">🛒</div>Carrinho</div>
+    <div class="bn-item" id="bn-orders" onclick="setPage('orders')"><div class="bn-icon">📦</div>Pedidos</div>
+    <div class="bn-item" onclick="openAuth()"><div class="bn-icon">👤</div>Conta</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/5517991874140?text=Olá!%20Tenho%20uma%20dúvida%20sobre%20os%20produtos%20da%20WB%20IMPORTS." target="_blank">💬</a>
+
+<script>
+// ══════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════
+const WA_NUM = "5517991874140";
+let ADMIN_CREDS = JSON.parse(atob(localStorage.getItem('wb_admin_creds') ||
+  btoa(JSON.stringify({user:'admin',pass:'wb2026admin'}))));
+let MP_TOKEN = localStorage.getItem('wb_mp_token') || '';
+let loginAttempts = 0;
+let loginLockUntil = 0;
+
+// ══════════════════════════════════════
+// SECRET LOGO CLICK (5 cliques no logo)
+// ══════════════════════════════════════
+let logoClicks = 0;
+let logoClickTimer = null;
+
+function handleLogoClick() {
+  logoClicks++;
+  // Acende os pontinhos
+  for(let i=1;i<=5;i++){
+    const dot = document.getElementById('cd'+i);
+    if(dot) dot.classList.toggle('lit', i <= logoClicks);
+  }
+  clearTimeout(logoClickTimer);
+  if(logoClicks >= 5) {
+    logoClicks = 0;
+    for(let i=1;i<=5;i++){const d=document.getElementById('cd'+i);if(d)d.classList.remove('lit');}
+    setTimeout(() => openAdminLogin(), 200);
+  } else {
+    logoClickTimer = setTimeout(() => {
+      logoClicks = 0;
+      for(let i=1;i<=5;i++){const d=document.getElementById('cd'+i);if(d)d.classList.remove('lit');}
+    }, 3000);
+  }
+}
+
+// No mobile, clique no "WB" também conta
+let mobileLogoClicks = 0;
+let mobileLogoTimer = null;
+function handleMobileLogoClick() {
+  mobileLogoClicks++;
+  clearTimeout(mobileLogoTimer);
+  if(mobileLogoClicks >= 5) {
+    mobileLogoClicks = 0;
+    openAdminLogin();
+  } else {
+    mobileLogoTimer = setTimeout(() => { mobileLogoClicks = 0; }, 3000);
+  }
+}
+
+// ══════════════════════════════════════
+// DEFAULT BANNERS
+// ══════════════════════════════════════
+const defaultBanners = [
+  {
+    id:1,
+    tag:"Nova Coleção 2026",
+    title:"Street\nStyle",
+    sub:"Camisas streetwear com estampa premium",
+    btn:"Ver coleção →",
+    action:"camisas",
+    img:"https://i.postimg.cc/T39CHFpt/Chat-GPT-Image-3-de-mai-de-2026-22-06-06.png",
+    bg:"linear-gradient(135deg,#0a0a0a,#1a1a2e)"
+  },
+  {
+    id:2,
+    tag:"Acessórios",
+    title:"Bonés\nStreet",
+    sub:"Tamanho único · Ajuste regulável",
+    btn:"Ver bonés →",
+    action:"bones",
+    img:"",
+    bg:"linear-gradient(135deg,#0f0f0f,#2d1a50)"
+  },
+  {
+    id:3,
+    tag:"Entrega Rápida",
+    title:"Frete\nBrasil",
+    sub:"Entrega para todo o território nacional",
+    btn:"Calcular frete →",
+    action:"whatsapp",
+    img:"",
+    bg:"linear-gradient(135deg,#0f0f0f,#1a3a2a)"
+  }
+];
+
+// ══════════════════════════════════════
+// BANNERS STATE
+// ══════════════════════════════════════
+function getBanners() {
+  const s = localStorage.getItem('wb_banners');
+  if(s){try{return JSON.parse(s);}catch(e){}}
+  return JSON.parse(JSON.stringify(defaultBanners));
+}
+function saveBannersData(b) { localStorage.setItem('wb_banners', JSON.stringify(b)); }
+
+// ══════════════════════════════════════
+// DEFAULT PRODUCTS
+// ══════════════════════════════════════
+const defaultProds = [
+  {id:1,name:"Camisa Jordan Estampada Streetwear - Preta",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-001",imgs:["https://i.postimg.cc/CMRMpcFG/d2e778ec-1a49-46aa-a4b1-ea3bf774468f.png"],colors:["Preto","Branca"],sizes:["P","M","G","GG"],sizeNote:"Modelagem moderna",desc:"Eleve seu estilo com essa camiseta Jordan, perfeita para quem curte um visual moderno e urbano.\n\n✔ Tecido leve e confortável\n✔ Estampa premium (frente e costas)\n✔ Modelagem moderna\n✔ Ideal para uso diário",guarantee:"Garantia do vendedor: 30 dias",badge:"hot",sold:"900+",soldPct:90,cat:"camisas",active:true,reviews:[{name:"Matheus S.",stars:5,comment:"Estampa foda, tecido de qualidade.",date:"03/05/2026"}]},
+  {id:2,name:"Camisa Jordan Estampada Streetwear - Branca",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-002",imgs:["https://i.postimg.cc/rmmVmJx9/654b5e28-e3af-40ad-99b8-02ff953ce3a7.jpg"],colors:["Preto","Branca"],sizes:["P","M","G","GG"],sizeNote:"Modelagem moderna",desc:"Eleve seu estilo com essa camiseta Jordan.\n\n✔ Tecido leve e confortável\n✔ Estampa premium",guarantee:"Garantia do vendedor: 30 dias",badge:"new",sold:"850+",soldPct:85,cat:"camisas",active:true,reviews:[{name:"Rafael A.",stars:5,comment:"Camisa muito bonita.",date:"02/05/2026"}]},
+  {id:3,name:"Camisa Copa Rei Pelé - Streetwear",price:69.90,oldPrice:89.90,install:"12x R$ 6,88",sku:"WB-003",imgs:["https://i.postimg.cc/WbRd9BMd/p-Aeios4.png"],colors:["Preto","Branca"],sizes:["P","M","G","GG"],sizeNote:"Modelagem moderna",desc:"Homenagem ao Rei Pelé com estilo streetwear!\n\n✔ Tecido leve e confortável\n✔ Estampa premium frente e costas",guarantee:"Garantia do vendedor: 30 dias",badge:"sale",sold:"1.2mil",soldPct:95,cat:"camisas",active:true,reviews:[{name:"Carlos A.",stars:5,comment:"Homenagem foda ao rei!",date:"01/05/2026"}]},
+  {id:4,name:"Camisa Jordan 23 Estampada",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-004",imgs:["https://i.postimg.cc/sX43wLy4/875e7405-7c98-4b18-a209-ebda56a938b7.png"],colors:["Preto","Branca"],sizes:["P","M","G","GG"],sizeNote:"Modelagem esportiva",desc:"Camiseta Jordan 23 com estilo icônico.",guarantee:"Garantia do vendedor: 30 dias",badge:"",sold:"600+",soldPct:60,cat:"camisas",active:true,reviews:[]},
+  {id:5,name:"Camisa Espírito e Verdade",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-005",imgs:["https://i.postimg.cc/wMkcx9zM/6aee8d9a-d6da-4a6f-9a0c-e5ed0d578778.png"],colors:["Preto","Branca"],sizes:["P","M","G","GG"],sizeNote:"Modelagem confortável",desc:"Camiseta com estampa \"Espírito e Verdade\".",guarantee:"Garantia do vendedor: 30 dias",badge:"",sold:"450+",soldPct:45,cat:"camisas",active:true,reviews:[]},
+  {id:6,name:"Camisa Futebol Estampada",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-006",imgs:["https://i.postimg.cc/JhBNDN8N/a0c6a7d4-d065-47d2-9961-113af8ca55ac.png"],colors:["Preto","Branca"],sizes:["P","M","G","GG"],sizeNote:"Modelagem esportiva",desc:"Camiseta tema futebol com estilo streetwear.",guarantee:"Garantia do vendedor: 30 dias",badge:"hot",sold:"780+",soldPct:78,cat:"camisas",active:true,reviews:[]},
+  {id:7,name:"Camisa Não Temas - Fé e Coragem",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-007",imgs:["https://i.postimg.cc/B60KjRMn/3198890d-103a-4ed1-bfc3-918e044bebda.png","https://i.postimg.cc/W38hhzdm/d0f0005c-7c42-4cff-9149-b6dcf928c388.png"],imgsByColor:{"Branca":["https://i.postimg.cc/B60KjRMn/3198890d-103a-4ed1-bfc3-918e044bebda.png"],"Preta":["https://i.postimg.cc/W38hhzdm/d0f0005c-7c42-4cff-9149-b6dcf928c388.png"]},colors:["Branca","Preta"],sizes:["P","M","G","GG"],sizeNote:"Modelagem reta",desc:"Camiseta \"Não Temas\" - fé e coragem.",guarantee:"Garantia do vendedor: 30 dias",badge:"hot",sold:"1mil+",soldPct:92,cat:"camisas",active:true,reviews:[]},
+  {id:8,name:"Boné High Street",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-008",imgs:["https://i.postimg.cc/1XF22BqB/IMG-20260503-WA0000.jpg","https://i.postimg.cc/htRzktHj/IMG-20260503-WA0007.jpg","https://i.postimg.cc/J4ZcDv8n/IMG-20260503-WA0006.jpg","https://i.postimg.cc/0jgK95bc/IMG-20260503-WA0005.jpg"],colors:["Preto"],sizes:["Único"],sizeNote:"Tamanho único, ajuste regulável",desc:"Boné High com design urbano e autêntico.",guarantee:"Garantia do vendedor: 30 dias",badge:"new",sold:"320+",soldPct:32,cat:"bones",active:true,reviews:[]},
+  {id:9,name:"Boné Thug Original",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-009",imgs:["https://i.postimg.cc/TY8Zmzzg/IMG-20260503-WA0001.jpg"],colors:["Branca"],sizes:["Único"],sizeNote:"Tamanho único",desc:"Boné Thug com pegada original street.",guarantee:"Garantia do vendedor: 30 dias",badge:"",sold:"290+",soldPct:29,cat:"bones",active:true,reviews:[]},
+  {id:10,name:"Boné Moderno Street",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-010",imgs:["https://i.postimg.cc/gkF2JBNP/IMG-20260503-WA0004.jpg","https://i.postimg.cc/XqgmnJQR/IMG-20260503-WA0003.jpg"],colors:["Preto","Branca"],sizes:["Único"],sizeNote:"Tamanho único",desc:"Boné Moderno com design clean.",guarantee:"Garantia do vendedor: 30 dias",badge:"",sold:"180+",soldPct:18,cat:"bones",active:true,reviews:[]},
+  {id:11,name:"Boné Classic Preto",price:69.90,oldPrice:null,install:"12x R$ 6,88",sku:"WB-011",imgs:["https://i.postimg.cc/CxbD5qjG/IMG-20260503-WA0002.jpg"],colors:["Preto"],sizes:["Único"],sizeNote:"Tamanho único",desc:"Boné Classic Preto, essencial.",guarantee:"Garantia do vendedor: 30 dias",badge:"",sold:"210+",soldPct:21,cat:"bones",active:true,reviews:[]}
+];
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let products = null;
+let cart = JSON.parse(localStorage.getItem('wb_cart')||'[]');
+let wishlist = JSON.parse(localStorage.getItem('wb_wishlist')||'[]');
+let user = JSON.parse(localStorage.getItem('wb_user')||'null');
+let activeCat = 'todas';
+let searchTerm = '';
+let maxPrice = 500;
+let currentProd = null;
+let galImgs = [];
+let galIdx = 0;
+let qty = 1;
+let selColor = '';
+let selSize = '';
+let pfImgs = [], pfColors = [], pfSizes = [];
+
+function getProds(){
+  if(products) return products;
+  const s = localStorage.getItem('wb_products');
+  if(s){try{products=JSON.parse(s);return products;}catch(e){}}
+  products = JSON.parse(JSON.stringify(defaultProds));
+  return products;
+}
+function saveProds(){localStorage.setItem('wb_products',JSON.stringify(getProds()));}
+function saveCart(){localStorage.setItem('wb_cart',JSON.stringify(cart));}
+function saveWishlist(){localStorage.setItem('wb_wishlist',JSON.stringify(wishlist));}
+
+// ══════════════════════════════════════
+// HERO BANNER — dinâmico
+// ══════════════════════════════════════
+let heroIdx=0,heroTimer;
+
+function buildHero() {
+  const banners = getBanners();
+  const slides = document.getElementById('heroSlides');
+  const dots = document.getElementById('heroDots');
+  slides.innerHTML = banners.map(b => {
+    const titleHtml = (b.title||'').replace(/\n/g,'<br>');
+    const hasImg = b.img && b.img.trim();
+    return `<div class="hero-slide" style="background:${b.bg||'#0a0a0a'};">
+      ${hasImg ? `<img src="${esc(b.img)}" alt="">` : ''}
+      <div class="hero-overlay" ${hasImg ? '' : 'style="background:none;"'}></div>
+      <div class="hero-content">
+        <div class="hero-tag">${esc(b.tag||'')}</div>
+        <div class="hero-title">${titleHtml}</div>
+        <div class="hero-sub">${esc(b.sub||'')}</div>
+        ${b.btn ? `<button class="hero-btn" onclick="heroBtnAction('${esc(b.action||'todas')}')">${esc(b.btn)}</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  dots.innerHTML = banners.map((_,i) => `<button class="hero-dot ${i===0?'active':''}" onclick="goHero(${i})"></button>`).join('');
+  heroIdx = 0;
+  slides.style.transform = 'translateX(0)';
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => moveHero(1), 4500);
+}
+
+function heroBtnAction(action) {
+  if(action === 'whatsapp') window.open('https://wa.me/'+WA_NUM,'_blank');
+  else filterCat(action, null);
+}
+
+function moveHero(d){
+  const total = getBanners().length;
+  if(!total) return;
+  heroIdx=(heroIdx+d+total)%total;
+  document.getElementById('heroSlides').style.transform=`translateX(-${heroIdx*100}%)`;
+  document.querySelectorAll('.hero-dot').forEach((el,i)=>el.classList.toggle('active',i===heroIdx));
+  clearInterval(heroTimer);heroTimer=setInterval(()=>moveHero(1),4500);
+}
+function goHero(i){heroIdx=i-1;moveHero(1);}
+
+// ══════════════════════════════════════
+// TIMER
+// ══════════════════════════════════════
+function initTimer(){
+  function upd(){
+    const now=new Date(),end=new Date(now);
+    end.setHours(23,59,59,999);const d=end-now;
+    document.getElementById('tH').textContent=String(Math.floor(d/3600000)).padStart(2,'0');
+    document.getElementById('tM').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');
+    document.getElementById('tS').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0');
+  }upd();setInterval(upd,1000);
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+let toastT;
+function toast(msg){
+  clearTimeout(toastT);
+  const el=document.getElementById('toast');
+  el.innerHTML=msg;el.classList.add('show');
+  toastT=setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+// ══════════════════════════════════════
+// PAGE / NAV
+// ══════════════════════════════════════
+function setPage(page){
+  document.getElementById('page-home').style.display = page==='home'?'block':'none';
+  document.getElementById('page-wishlist').className='wishlist-panel'+(page==='wishlist'?' open':'');
+  document.getElementById('page-orders').className='orders-panel'+(page==='orders'?' open':'');
+  document.querySelectorAll('.bn-item').forEach(el=>el.classList.remove('active'));
+  const bn=document.getElementById('bn-'+page);if(bn)bn.classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  const sn=document.getElementById('nav-'+page);if(sn)sn.classList.add('active');
+  if(page==='wishlist')renderWishlist();
+  if(page==='orders')renderOrders();
+  window.scrollTo({top:0,behavior:'smooth'});
+  closeSidebar();
+}
+
+// ══════════════════════════════════════
+// SIDEBAR
+// ══════════════════════════════════════
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('mobile-open');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('mobile-open');}
+
+// ══════════════════════════════════════
+// FILTERS
+// ══════════════════════════════════════
+function filterCat(cat, navId, chipEl){
+  activeCat=cat;
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  if(navId){const el=document.getElementById(navId);if(el)el.classList.add('active');}
+  document.querySelectorAll('#filterChips .filter-btn').forEach(el=>{
+    el.classList.toggle('active',el.dataset.cat===cat);
+  });
+  setPage('home');
+  renderProds();
+  closeSidebar();
+}
+function handleSearch(val){
+  searchTerm=val.toLowerCase();
+  document.getElementById('desktopSearch').value=val;
+  renderProds();
+}
+function priceFilter(val){
+  maxPrice=parseInt(val);
+  document.getElementById('priceVal').textContent=`Até R$ ${val}`;
+  renderProds();
+}
+function resetFilters(){
+  activeCat='todas';searchTerm='';maxPrice=500;
+  document.getElementById('desktopSearch').value='';
+  document.querySelector('.topbar-search input').value='';
+  document.getElementById('priceRange').value=500;
+  document.getElementById('priceVal').textContent='Até R$ 500';
+  document.querySelectorAll('#filterChips .filter-btn').forEach(el=>el.classList.toggle('active',el.dataset.cat==='todas'));
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  document.getElementById('nav-home').classList.add('active');
+  renderProds();
+}
+
+// ══════════════════════════════════════
+// RENDER PRODUCTS
+// ══════════════════════════════════════
+function getFiltered(){
+  return getProds().filter(p=>
+    p.active!==false &&
+    (activeCat==='todas'||p.cat===activeCat) &&
+    (!searchTerm||p.name.toLowerCase().includes(searchTerm)) &&
+    p.price<=maxPrice
+  );
+}
+
+function renderProds(){
+  const grid=document.getElementById('productsGrid');
+  const filtered=getFiltered();
+  let title=activeCat==='todas'?'Produtos em Destaque':capitalize(activeCat);
+  if(searchTerm)title=`Resultados para "${searchTerm}"`;
+  document.getElementById('pageTitle').textContent=title;
+  document.getElementById('pageSubtitle').textContent=`${filtered.length} produto${filtered.length!==1?'s':''} encontrado${filtered.length!==1?'s':''}`;
+  grid.innerHTML=Array(6).fill(0).map(()=>`<div class="skeleton"><div class="skel-img"></div><div class="skel-line" style="margin-top:10px;"></div><div class="skel-line s"></div><div class="skel-line xs" style="margin-bottom:12px;"></div></div>`).join('');
+  setTimeout(()=>{
+    grid.innerHTML='';
+    if(!filtered.length){
+      grid.innerHTML='<div class="empty-state"><div class="e-icon">😕</div><h3>Nenhum produto encontrado</h3><p>Tente outra categoria ou termo de busca</p></div>';
+      return;
+    }
+    filtered.forEach(p=>{
+      const inWL=wishlist.includes(p.id);
+      const card=document.createElement('div');
+      card.className='product-card'+(p.outOfStock?' out-of-stock':'');
+      const disc=p.oldPrice?`-${Math.round((1-p.price/p.oldPrice)*100)}%`:'';
+      const badgeHTML=p.badge?`<span class="card-badge cb-${p.badge}">${p.badge==='hot'?'🔥 HOT':p.badge==='new'?'✨ NEW':p.badge==='sale'?`💰 ${disc}`:''}` + '</span>':'';
+      const lowStock=p.soldPct>=80&&!p.outOfStock?'<span class="card-badge cb-low">⚠️ Pouco estoque</span>':'';
+      card.innerHTML=`
+        <div class="card-img-wrap">
+          <img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/300x200/f0e6f9/7c3aed?text=WB'">
+          <div class="card-badge-tl">${badgeHTML}${lowStock}</div>
+          <div class="card-actions">
+            <button class="card-action-btn wishlist-btn${inWL?' wishlisted':''}" onclick="event.stopPropagation();toggleWishlist(${p.id},this)" title="Favoritos">${inWL?'❤️':'🤍'}</button>
+            <button class="card-action-btn" onclick="event.stopPropagation();shareById(${p.id})" title="Compartilhar">📤</button>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-name">${esc(p.name)}</div>
+          <div class="card-price-row">
+            <span class="card-price">R$ ${p.price.toFixed(2)}</span>
+            ${p.oldPrice?`<span class="card-old-price">R$ ${p.oldPrice.toFixed(2)}</span><span class="card-discount">${disc}</span>`:''}
+          </div>
+          <div class="card-install">${p.install||''}</div>
+          <div class="card-sold"><span>📦 ${p.sold||''} vendidos</span></div>
+          <div class="sold-bar"><div class="sold-bar-fill" style="width:${p.soldPct||0}%"></div></div>
+        </div>`;
+      card.onclick=()=>openModal(p);
+      grid.appendChild(card);
+    });
+  },350);
+}
+
+// ══════════════════════════════════════
+// PRODUCT MODAL
+// ══════════════════════════════════════
+function openModal(p){
+  currentProd=p;qty=1;
+  selColor=p.colors?.[0]||'';
+  buildGallery(p);
+  document.getElementById('mName').textContent=p.name;
+  document.getElementById('mPrice').textContent=`R$ ${p.price.toFixed(2)}`;
+  document.getElementById('mOld').textContent=p.oldPrice?`R$ ${p.oldPrice.toFixed(2)}`:'';
+  const disc=p.oldPrice?`-${Math.round((1-p.price/p.oldPrice)*100)}%`:'';
+  document.getElementById('mDisc').textContent=disc;
+  document.getElementById('mInstall').textContent=p.install||'';
+  document.getElementById('mSku').textContent=p.sku?`SKU: ${p.sku}`:'';
+  document.getElementById('mDesc').textContent=p.desc||'';
+  document.getElementById('mGuarantee').textContent=p.guarantee||'';
+  document.getElementById('mQty').textContent='1';
+  const avg=p.reviews.length?(p.reviews.reduce((s,r)=>s+r.stars,0)/p.reviews.length).toFixed(1):null;
+  document.getElementById('mStars').textContent=avg?'★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg)):'★★★★★';
+  document.getElementById('mRatingCount').textContent=p.reviews.length?`${avg} (${p.reviews.length} avaliações)`:'Sem avaliações ainda';
+  document.getElementById('mSold').textContent=p.sold?`· ${p.sold} vendidos`:'';
+  document.getElementById('mAvgBadge').textContent=avg?`⭐ ${avg}`:'';
+  const cg=document.getElementById('mColorGroup');
+  const co=document.getElementById('mColorOpts');
+  if(p.colors&&p.colors.length){
+    cg.style.display='block';co.innerHTML='';
+    p.colors.forEach(c=>{
+      const chip=document.createElement('div');
+      chip.className='opt-chip'+(c===selColor?' sel':'');
+      chip.innerHTML=`<span class="color-dot" style="background:${colorHex(c)}"></span>${c}`;
+      chip.onclick=()=>selectColor(c,chip,p);
+      co.appendChild(chip);
+    });
+    document.getElementById('mColorTxt').textContent=selColor;
+  } else cg.style.display='none';
+  const so=document.getElementById('mSizeOpts');
+  so.innerHTML='';
+  selSize=p.sizes[0];
+  p.sizes.forEach(s=>{
+    const chip=document.createElement('div');
+    chip.className='opt-chip'+(s===selSize?' sel':'');
+    chip.textContent=s;
+    chip.onclick=()=>selectSize(s,chip);
+    so.appendChild(chip);
+  });
+  document.getElementById('mSizeTxt').textContent=selSize;
+  document.getElementById('mSizeNote').textContent=p.sizeNote||'';
+  renderReviews(p);
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function buildGallery(p){
+  let imgs=[...(p.imgs||[p.img])];
+  if(p.imgsByColor&&p.imgsByColor[selColor])imgs=[...p.imgsByColor[selColor]];
+  galImgs=imgs;galIdx=0;
+  const prev=document.getElementById('galPrev');
+  const next=document.getElementById('galNext');
+  const dots=document.getElementById('galDots');
+  const thumbs=document.getElementById('galThumbs');
+  document.getElementById('galMain').src=imgs[0]||'';
+  if(imgs.length>1){
+    prev.className='gal-arrow prev gallery-arrows show';
+    next.className='gal-arrow next gallery-arrows show';
+    dots.innerHTML=imgs.map((_,i)=>`<button class="gal-dot${i===0?' active':''}" onclick="goGallery(${i})"></button>`).join('');
+    thumbs.innerHTML=imgs.map((src,i)=>`<img class="gal-thumb${i===0?' active':''}" src="${src}" onclick="goGallery(${i})" onerror="this.style.display='none'">`).join('');
+    thumbs.style.display='flex';
+  }else{
+    prev.className='gal-arrow prev gallery-arrows';
+    next.className='gal-arrow next gallery-arrows';
+    dots.innerHTML='';thumbs.innerHTML='';thumbs.style.display='none';
+  }
+}
+
+function goGallery(i){
+  galIdx=i;
+  const main=document.getElementById('galMain');
+  main.style.opacity='0';
+  setTimeout(()=>{main.src=galImgs[i];main.style.opacity='1';},150);
+  document.querySelectorAll('.gal-dot').forEach((el,j)=>el.classList.toggle('active',j===i));
+  document.querySelectorAll('.gal-thumb').forEach((el,j)=>el.classList.toggle('active',j===i));
+}
+function navGallery(d){goGallery((galIdx+d+galImgs.length)%galImgs.length);}
+function openZoom(){document.getElementById('zoomImg').src=galImgs[galIdx];document.getElementById('zoomOverlay').classList.add('open');}
+function closeZoom(){document.getElementById('zoomOverlay').classList.remove('open');}
+function selectColor(c,el,p){
+  document.querySelectorAll('#mColorOpts .opt-chip').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');selColor=c;
+  document.getElementById('mColorTxt').textContent=c;
+  if(p.imgsByColor&&p.imgsByColor[c]){galImgs=[...p.imgsByColor[c]];goGallery(0);buildGallery({...p,colors:p.colors});}
+}
+function selectSize(s,el){
+  document.querySelectorAll('#mSizeOpts .opt-chip').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');selSize=s;
+  document.getElementById('mSizeTxt').textContent=s;
+}
+function changeQty(d){qty=Math.max(1,qty+d);document.getElementById('mQty').textContent=qty;}
+function closeModal(){document.getElementById('productModal').classList.remove('open');document.body.style.overflow='';}
+
+// ══════════════════════════════════════
+// WISHLIST
+// ══════════════════════════════════════
+function toggleWishlist(id,btn){
+  const idx=wishlist.indexOf(id);
+  if(idx===-1){wishlist.push(id);if(btn){btn.textContent='❤️';btn.classList.add('wishlisted');}toast('❤️ Adicionado aos favoritos!');}
+  else{wishlist.splice(idx,1);if(btn){btn.textContent='🤍';btn.classList.remove('wishlisted');}toast('Removido dos favoritos');}
+  saveWishlist();updateWishlistCount();
+}
+function toggleWishlistModal(){if(!currentProd)return;toggleWishlist(currentProd.id,null);}
+function updateWishlistCount(){document.getElementById('wishlistCount').textContent=wishlist.length;}
+function renderWishlist(){
+  const grid=document.getElementById('wishlistGrid');
+  const sub=document.getElementById('wishlistSub');
+  const items=getProds().filter(p=>wishlist.includes(p.id));
+  sub.textContent=`${items.length} produto${items.length!==1?'s':''}`;
+  if(!items.length){grid.innerHTML='<div class="empty-state"><div class="e-icon">❤️</div><h3>Nenhum favorito ainda</h3><p>Clique no coração nos produtos para favoritar</p></div>';return;}
+  grid.innerHTML='';
+  items.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='product-card';
+    card.innerHTML=`<div class="card-img-wrap"><img src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/300x200/f0e6f9/7c3aed?text=WB'"><div class="card-actions" style="opacity:1;"><button class="card-action-btn wishlist-btn wishlisted" onclick="event.stopPropagation();toggleWishlist(${p.id},this);renderWishlist()">❤️</button></div></div><div class="card-info"><div class="card-name">${esc(p.name)}</div><div class="card-price-row"><span class="card-price">R$ ${p.price.toFixed(2)}</span></div><div class="card-install">${p.install||''}</div></div>`;
+    card.onclick=()=>openModal(p);
+    grid.appendChild(card);
+  });
+}
+
+// ══════════════════════════════════════
+// CART
+// ══════════════════════════════════════
+function addToCart(){
+  if(!currentProd)return;
+  const colorPart=(currentProd.colors&&selColor)?` · ${selColor}`:'';
+  const fullName=`${currentProd.name}${colorPart} · ${selSize}`;
+  for(let i=0;i<qty;i++){
+    cart.push({id:Date.now()+i,prodId:currentProd.id,name:fullName,price:currentProd.price,img:galImgs[0]||currentProd.imgs[0]});
+  }
+  saveCart();updateCartUI();closeModal();
+  toast(`🛒 ${qty}x adicionado!`);
+  setTimeout(openCart,400);
+}
+function updateCartUI(){
+  const body=document.getElementById('cartBody');
+  const footer=document.getElementById('cartFooter');
+  const n=cart.length;
+  document.getElementById('cartCountMobile').textContent=n;
+  document.getElementById('cartCountMobile').classList.toggle('show',n>0);
+  document.getElementById('cartCountSidebar').textContent=n;
+  if(!n){
+    body.innerHTML='<div class="cart-empty"><span class="ce-icon">🛒</span>Seu carrinho está vazio<br><span style="font-size:.72rem;color:#ccc;">Adicione produtos para continuar</span></div>';
+    footer.style.display='none';return;
+  }
+  footer.style.display='block';
+  const grouped={};
+  cart.forEach((item,i)=>{if(!grouped[item.name])grouped[item.name]={...item,qty:0,indices:[]};grouped[item.name].qty++;grouped[item.name].indices.push(i);});
+  body.innerHTML='';
+  Object.values(grouped).forEach(g=>{
+    const div=document.createElement('div');div.className='cart-item';
+    div.innerHTML=`<img src="${g.img}" onerror="this.src='https://placehold.co/60x60/f0e6f9/7c3aed?text=WB'"><div class="ci-info"><div class="ci-name">${esc(g.name)}</div><div class="ci-price">R$ ${(g.price*g.qty).toFixed(2)}</div><div class="ci-qty"><button class="ci-qty-btn" onclick="changeCartQty('${esc(g.name)}',-1)">−</button><span class="ci-qty-num">${g.qty}</span><button class="ci-qty-btn" onclick="changeCartQty('${esc(g.name)}',1)">+</button></div></div><button class="ci-remove" onclick="removeFromCart('${esc(g.name)}')">×</button>`;
+    body.appendChild(div);
+  });
+  const total=cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('cartTotalVal').textContent=total.toFixed(2);
+}
+function changeCartQty(name,d){
+  if(d===-1){const i=cart.findIndex(x=>x.name===name);if(i!==-1)cart.splice(i,1);}
+  else{const m=cart.find(x=>x.name===name);if(m)cart.push({...m,id:Date.now()});}
+  saveCart();updateCartUI();
+}
+function removeFromCart(name){cart=cart.filter(x=>x.name!==name);saveCart();updateCartUI();}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('cartOverlay').classList.add('open');document.getElementById('addrArea').style.display='none';}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('cartOverlay').classList.remove('open');}
+
+// ══════════════════════════════════════
+// CHECKOUT
+// ══════════════════════════════════════
+function showAddressField(){
+  if(!cart.length){toast('⚠️ Carrinho vazio!');return;}
+  document.getElementById('addrArea').style.display='block';
+  document.getElementById('addrInput').focus();
+}
+function sendWhatsApp(){
+  const addr=document.getElementById('addrInput').value.trim();
+  if(!addr){toast('⚠️ Informe o endereço');return;}
+  const grouped={};
+  cart.forEach(i=>{if(!grouped[i.name])grouped[i.name]={...i,qty:0};grouped[i.name].qty++;});
+  let msg="🛒 *Pedido WB IMPORTS* 🛒\n\n";
+  let total=0;
+  Object.values(grouped).forEach((g,i)=>{total+=g.price*g.qty;msg+=`${i+1}. ${g.name}\n   ${g.qty}x · R$ ${(g.price*g.qty).toFixed(2)}\n`;});
+  msg+=`\n*Total: R$ ${total.toFixed(2)}*\n\n📍 *Endereço:*\n${addr}\n\nPor favor confirmar disponibilidade. Obrigado!`;
+  saveOrder({items:grouped,total,addr});
+  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function setMpStatus(msg,type){const el=document.getElementById('mpStatus');el.className='mp-status '+type;el.innerHTML=msg;}
+function clearMpStatus(){document.getElementById('mpStatus').className='mp-status';document.getElementById('mpStatus').innerHTML='';}
+async function payMP(){
+  if(!cart.length){toast('⚠️ Carrinho vazio!');return;}
+  if(!MP_TOKEN){setMpStatus('⚠️ Configure o Access Token do Mercado Pago no painel admin (Config → Mercado Pago).','error');return;}
+  const btn=document.getElementById('btnMP');
+  btn.disabled=true;btn.textContent='⏳ Gerando link...';
+  setMpStatus('Conectando ao Mercado Pago...','loading');
+  const grouped={};
+  cart.forEach(i=>{if(!grouped[i.name])grouped[i.name]={...i,qty:0};grouped[i.name].qty++;});
+  const items=Object.values(grouped).map(g=>({title:g.name.substring(0,256),quantity:g.qty,unit_price:parseFloat(g.price),currency_id:"BRL"}));
+  try{
+    const r=await fetch('https://api.mercadopago.com/checkout/preferences',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${MP_TOKEN}`},body:JSON.stringify({items,back_urls:{success:location.href,failure:location.href,pending:location.href},auto_return:'approved',statement_descriptor:'WB IMPORTS',external_reference:`WB-${Date.now()}`})});
+    const d=await r.json();
+    if(d.init_point){setMpStatus('✅ Redirecionando...','success');setTimeout(()=>{window.open(d.init_point,'_blank');clearMpStatus();},800);}
+    else setMpStatus(`❌ Erro: ${d.message||'Verifique o token.'}','error`);
+  }catch(e){setMpStatus('⚠️ Erro de conexão. Em produção com HTTPS funcionará normalmente.','error');}
+  btn.disabled=false;btn.textContent='💳 Pagar com Mercado Pago';
+}
+
+// ══════════════════════════════════════
+// ORDERS
+// ══════════════════════════════════════
+function saveOrder(data){
+  const orders=JSON.parse(localStorage.getItem('wb_orders')||'[]');
+  orders.unshift({id:'WB-'+Date.now(),date:new Date().toLocaleString('pt-BR'),items:data.items,total:data.total,addr:data.addr,status:'pending'});
+  localStorage.setItem('wb_orders',JSON.stringify(orders.slice(0,100)));
+  renderOrders();
+}
+function renderOrders(){
+  const orders=JSON.parse(localStorage.getItem('wb_orders')||'[]');
+  const el=document.getElementById('ordersList');
+  if(!orders.length){el.innerHTML='<div class="empty-state"><div class="e-icon">📦</div><h3>Nenhum pedido ainda</h3><p>Faça sua primeira compra!</p></div>';return;}
+  el.innerHTML=orders.map(o=>`<div class="order-card"><div class="order-head"><div><div class="order-id">${o.id}</div><div class="order-date">${o.date}</div></div><span class="order-status st-${o.status||'pending'}">${o.status==='sent'?'✅ Enviado':'⏳ Aguardando'}</span></div><div class="order-items">${Object.values(o.items||{}).map(i=>`${i.qty}x ${i.name}`).join('<br>')}</div><div class="order-total">Total: R$ ${o.total?o.total.toFixed(2):'?'}</div>${o.addr?`<div class="order-addr">📍 ${esc(o.addr)}</div>`:''}</div>`).join('');
+}
+
+// ══════════════════════════════════════
+// REVIEWS
+// ══════════════════════════════════════
+function renderReviews(p){
+  const c=document.getElementById('mReviews');
+  if(!p.reviews.length){c.innerHTML='<p style="font-size:.72rem;color:#bbb;text-align:center;padding:8px 0;">Nenhuma avaliação ainda. Seja o primeiro!</p>';return;}
+  c.innerHTML=p.reviews.map(r=>`<div class="review-item"><div class="review-top"><span class="review-name">${esc(r.name)}</span><span class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span></div><div class="review-text">${esc(r.comment)}</div>${r.date?`<div class="review-date">${r.date}</div>`:''}</div>`).join('');
+}
+function submitReview(){
+  const name=document.getElementById('rvName').value.trim();
+  const comment=document.getElementById('rvComment').value.trim();
+  const stars=parseInt(document.getElementById('rvStars').value);
+  if(!name||!comment){toast('⚠️ Preencha nome e comentário');return;}
+  const prods=getProds();
+  const p=prods.find(x=>x.id===currentProd.id);
+  if(p){
+    p.reviews.push({name,stars,comment,date:new Date().toLocaleDateString('pt-BR')});
+    products=prods;saveProds();currentProd=p;renderReviews(p);
+    document.getElementById('rvName').value='';document.getElementById('rvComment').value='';
+    toast('✅ Avaliação enviada!');
+  }
+}
+
+// ══════════════════════════════════════
+// SHARE
+// ══════════════════════════════════════
+function shareProduct(){if(currentProd)shareById(currentProd.id);}
+function shareById(id){
+  const p=getProds().find(x=>x.id===id);if(!p)return;
+  const txt=`🛍️ *${p.name}*\n💰 R$ ${p.price.toFixed(2)}\n\nVi na WB IMPORTS e achei incrível! 🔥\n${location.href}`;
+  if(navigator.share)navigator.share({title:p.name,text:txt,url:location.href}).catch(()=>{});
+  else navigator.clipboard.writeText(txt).then(()=>toast('✅ Copiado!'));
+}
+
+// ══════════════════════════════════════
+// USER AUTH
+// ══════════════════════════════════════
+function openAuth(){
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(user){
+    document.getElementById('authTitle').textContent='👤 Minha Conta';
+    document.getElementById('authLoginForm').style.display='none';
+    document.getElementById('authLoggedForm').style.display='block';
+    document.getElementById('authLoggedName').textContent=user.name;
+  }else{
+    document.getElementById('authTitle').textContent='🔐 Entrar na conta';
+    document.getElementById('authLoginForm').style.display='block';
+    document.getElementById('authLoggedForm').style.display='none';
+  }
+}
+function closeAuth(){document.getElementById('authOverlay').classList.remove('open');document.body.style.overflow='';}
+function doLogin(){
+  const name=document.getElementById('authName').value.trim();
+  const pass=document.getElementById('authPass').value.trim();
+  if(!name||!pass){document.getElementById('authErr').style.display='block';document.getElementById('authErr').textContent='Preencha todos os campos.';return;}
+  user={name,pass};localStorage.setItem('wb_user',JSON.stringify(user));
+  updateUserUI();closeAuth();toast(`✅ Bem-vindo, ${name}!`);
+}
+function doLogout(){user=null;localStorage.removeItem('wb_user');updateUserUI();closeAuth();toast('Até logo!');}
+function updateUserUI(){
+  const av=document.getElementById('userAvatarSidebar');
+  const nm=document.getElementById('userNameSidebar');
+  const sb=document.getElementById('userSubSidebar');
+  if(user){av.textContent=user.name[0].toUpperCase();nm.textContent=user.name;sb.textContent='Ver minha conta';}
+  else{av.textContent='?';nm.textContent='Entrar';sb.textContent='Acesse sua conta';}
+}
+
+// ══════════════════════════════════════
+// ADMIN LOGIN (secreto)
+// ══════════════════════════════════════
+function openAdminLogin(){
+  document.getElementById('adminLoginOverlay').classList.add('open');
+  document.getElementById('adminUser').value='';document.getElementById('adminPass').value='';
+  document.getElementById('adminLoginErr').style.display='none';
+  document.getElementById('lockoutMsg').style.display='none';
+  checkLockout();
+  setTimeout(()=>document.getElementById('adminUser').focus(),100);
+}
+function closeAdminLogin(){document.getElementById('adminLoginOverlay').classList.remove('open');}
+function checkLockout(){
+  if(Date.now()<loginLockUntil){
+    const secs=Math.ceil((loginLockUntil-Date.now())/1000);
+    document.getElementById('lockoutMsg').style.display='block';
+    document.getElementById('lockoutMsg').textContent=`⏳ Muitas tentativas. Aguarde ${secs}s.`;
+    document.querySelector('.btn-admin-login').disabled=true;
+    setTimeout(()=>{document.getElementById('lockoutMsg').style.display='none';document.querySelector('.btn-admin-login').disabled=false;},loginLockUntil-Date.now());
+    return true;
+  }
+  return false;
+}
+function doAdminLogin(){
+  if(checkLockout())return;
+  const u=document.getElementById('adminUser').value.trim();
+  const p=document.getElementById('adminPass').value;
+  if(u===ADMIN_CREDS.user&&p===ADMIN_CREDS.pass){
+    loginAttempts=0;closeAdminLogin();openAdmin();
+  }else{
+    loginAttempts++;
+    const err=document.getElementById('adminLoginErr');
+    err.style.display='block';
+    if(loginAttempts>=5){
+      loginLockUntil=Date.now()+60000;loginAttempts=0;
+      err.textContent=`❌ Bloqueado por 60 segundos!`;checkLockout();
+    }else{
+      err.textContent=`❌ Credenciais inválidas! (${5-loginAttempts} tentativas restantes)`;
+    }
+    document.getElementById('adminPass').value='';
+  }
+}
+
+// ══════════════════════════════════════
+// ADMIN PANEL
+// ══════════════════════════════════════
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('open');
+  if(MP_TOKEN)document.getElementById('mpToken').value=MP_TOKEN;
+  renderAdminProds();renderAdminOrders();renderAdminBanners();
+}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
+function switchAdminTab(id,btn){
+  document.querySelectorAll('.a-tab-panel').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.a-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='tabProds')renderAdminProds();
+  if(id==='tabOrders')renderAdminOrders();
+  if(id==='tabBanners')renderAdminBanners();
+}
+
+// PRODUCTS ADMIN
+function renderAdminProds(){
+  const q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
+  const list=document.getElementById('adminProdList');
+  const prods=getProds().filter(p=>p.name.toLowerCase().includes(q));
+  if(!prods.length){list.innerHTML='<p style="text-align:center;color:#bbb;font-size:.75rem;padding:16px;">Nenhum produto.</p>';return;}
+  list.innerHTML=prods.map(p=>`<div class="ap-item"><img src="${p.imgs[0]}" onerror="this.src='https://placehold.co/44x44/f0e6f9/7c3aed?text=?'"><div class="ap-meta"><div class="ap-name">${esc(p.name)}</div><div class="ap-price">R$ ${p.price.toFixed(2)}</div><div class="ap-cat">${p.cat}${p.outOfStock?' · ⚠️ Esgotado':''}</div></div><div class="ap-toggle"><label class="toggle"><input type="checkbox" ${p.active!==false?'checked':''} onchange="toggleActive(${p.id},this.checked)"><span class="toggle-sl"></span></label></div><div class="ap-btns"><button class="btn-edit" onclick="openProdForm(${p.id})">✏️</button><button class="btn-del" onclick="deleteProd(${p.id})">🗑️</button></div></div>`).join('');
+}
+function toggleActive(id,val){const p=getProds().find(x=>x.id===id);if(p){p.active=val;saveProds();renderProds();}}
+function openProdForm(id){
+  pfImgs=[];pfColors=[];pfSizes=[];
+  const form=document.getElementById('prodForm');form.style.display='block';
+  if(!id){
+    document.getElementById('prodFormTitle').textContent='➕ Novo Produto';
+    document.getElementById('pfEditId').value='';
+    ['pfName','pfPrice','pfOldPrice','pfInstall','pfSku','pfDesc','pfSizeNote','pfSold','pfColorIn','pfSizeIn','pfImgUrl'].forEach(i=>{const el=document.getElementById(i);if(el)el.value='';});
+    document.getElementById('pfCat').value='camisas';
+    document.getElementById('pfBadge').value='new';
+    document.getElementById('pfGuarantee').value='Garantia do vendedor: 30 dias';
+    document.getElementById('pfOutOfStock').checked=false;
+  }else{
+    const p=getProds().find(x=>x.id===id);if(!p)return;
+    pfImgs=[...(p.imgs||[])];pfColors=[...(p.colors||[])];pfSizes=[...(p.sizes||[])];
+    document.getElementById('prodFormTitle').textContent='✏️ Editar Produto';
+    document.getElementById('pfEditId').value=id;
+    document.getElementById('pfName').value=p.name;
+    document.getElementById('pfPrice').value=p.price;
+    document.getElementById('pfOldPrice').value=p.oldPrice||'';
+    document.getElementById('pfInstall').value=p.install||'';
+    document.getElementById('pfSku').value=p.sku||'';
+    document.getElementById('pfCat').value=p.cat||'camisas';
+    document.getElementById('pfDesc').value=p.desc||'';
+    document.getElementById('pfGuarantee').value=p.guarantee||'';
+    document.getElementById('pfSold').value=p.sold||'';
+    document.getElementById('pfSizeNote').value=p.sizeNote||'';
+    document.getElementById('pfBadge').value=p.badge||'';
+    document.getElementById('pfOutOfStock').checked=!!p.outOfStock;
+  }
+  pfRenderImgs();pfRenderColors();pfRenderSizes();
+  form.scrollIntoView({behavior:'smooth'});
+}
+function closeProdForm(){document.getElementById('prodForm').style.display='none';}
+function pfAddImgUrl(){const u=document.getElementById('pfImgUrl').value.trim();if(!u)return;pfImgs.push(u);document.getElementById('pfImgUrl').value='';pfRenderImgs();}
+function pfHandleFile(input){Array.from(input.files).forEach(f=>{const r=new FileReader();r.onload=e=>{pfImgs.push(e.target.result);pfRenderImgs();};r.readAsDataURL(f);});input.value='';}
+function pfRemoveImg(i){pfImgs.splice(i,1);pfRenderImgs();}
+function pfRenderImgs(){document.getElementById('pfImgPrev').innerHTML=pfImgs.map((src,i)=>`<div class="img-prev-thumb"><img src="${src}" onerror="this.src='https://placehold.co/56x56/f0f0f0/999?text=?'"><button class="rem-img" onclick="pfRemoveImg(${i})">×</button></div>`).join('');}
+function pfAddTag(type){
+  if(type==='color'){const v=document.getElementById('pfColorIn').value.trim();if(!v||pfColors.includes(v))return;pfColors.push(v);document.getElementById('pfColorIn').value='';pfRenderColors();}
+  else{const v=document.getElementById('pfSizeIn').value.trim();if(!v||pfSizes.includes(v))return;pfSizes.push(v);document.getElementById('pfSizeIn').value='';pfRenderSizes();}
+}
+function pfRemoveColor(i){pfColors.splice(i,1);pfRenderColors();}
+function pfRemoveSize(i){pfSizes.splice(i,1);pfRenderSizes();}
+function pfRenderColors(){document.getElementById('pfColorTags').innerHTML=pfColors.map((c,i)=>`<div class="tag-pill">${esc(c)}<button onclick="pfRemoveColor(${i})">×</button></div>`).join('');}
+function pfRenderSizes(){document.getElementById('pfSizeTags').innerHTML=pfSizes.map((s,i)=>`<div class="tag-pill">${esc(s)}<button onclick="pfRemoveSize(${i})">×</button></div>`).join('');}
+function saveProd(){
+  const name=document.getElementById('pfName').value.trim();
+  const price=parseFloat(document.getElementById('pfPrice').value);
+  if(!name){toast('⚠️ Digite o nome');return;}
+  if(!price||price<=0){toast('⚠️ Preço inválido');return;}
+  const oldPrice=parseFloat(document.getElementById('pfOldPrice').value)||null;
+  const editId=document.getElementById('pfEditId').value;
+  const prods=getProds();
+  const newProd={id:editId?parseInt(editId):Date.now(),name,price,oldPrice,install:document.getElementById('pfInstall').value.trim(),sku:document.getElementById('pfSku').value.trim(),imgs:[...pfImgs],colors:[...pfColors],sizes:pfSizes.length?[...pfSizes]:['Único'],sizeNote:document.getElementById('pfSizeNote').value.trim(),desc:document.getElementById('pfDesc').value.trim(),guarantee:document.getElementById('pfGuarantee').value.trim(),badge:document.getElementById('pfBadge').value,sold:document.getElementById('pfSold').value.trim()||'0',soldPct:0,cat:document.getElementById('pfCat').value,active:true,outOfStock:document.getElementById('pfOutOfStock').checked,reviews:[]};
+  if(editId){const idx=prods.findIndex(x=>x.id===parseInt(editId));if(idx!==-1){newProd.reviews=prods[idx].reviews||[];prods[idx]=newProd;}}
+  else prods.unshift(newProd);
+  products=prods;saveProds();renderProds();renderAdminProds();closeProdForm();
+  toast('✅ Produto salvo!');
+}
+function deleteProd(id){
+  if(!confirm('Remover este produto?'))return;
+  products=getProds().filter(p=>p.id!==id);saveProds();renderProds();renderAdminProds();
+}
+function resetProds(){
+  if(!confirm('Restaurar produtos originais?'))return;
+  localStorage.removeItem('wb_products');products=null;renderProds();renderAdminProds();toast('✅ Produtos restaurados!');
+}
+
+// ══════════════════════════════════════
+// BANNERS ADMIN
+// ══════════════════════════════════════
+let bfSelectedBgVal = 'linear-gradient(135deg,#0a0a0a,#1a1a2e)';
+
+function renderAdminBanners(){
+  const banners = getBanners();
+  const list = document.getElementById('bannerList');
+  if(!banners.length){list.innerHTML='<p style="text-align:center;color:#bbb;font-size:.75rem;padding:16px;">Nenhum banner cadastrado.</p>';return;}
+  list.innerHTML = banners.map((b,i) => `
+    <div class="banner-card">
+      ${b.img ? `<img src="${esc(b.img)}" onerror="this.style.display='none'">` : `<div style="width:80px;height:50px;border-radius:6px;background:${b.bg||'#111'};flex-shrink:0;"></div>`}
+      <div class="banner-card-info">
+        <div class="banner-card-title">${esc(b.title.replace(/\n/g,' '))}</div>
+        <div class="banner-card-sub">${esc(b.tag||'')} · ${esc(b.sub||'')}</div>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          ${i>0?`<button onclick="moveBanner(${i},-1)" style="border:1px solid #e5e5e5;background:white;border-radius:5px;padding:2px 6px;font-size:.65rem;cursor:pointer;">↑</button>`:''}
+          ${i<banners.length-1?`<button onclick="moveBanner(${i},1)" style="border:1px solid #e5e5e5;background:white;border-radius:5px;padding:2px 6px;font-size:.65rem;cursor:pointer;">↓</button>`:''}
+        </div>
+      </div>
+      <div class="banner-card-btns">
+        <button class="btn-banner-edit" onclick="openBannerForm(${b.id})">✏️</button>
+        <button class="btn-banner-del" onclick="deleteBanner(${b.id})">🗑️</button>
+      </div>
+    </div>`).join('');
+}
+
+function moveBanner(idx, dir) {
+  const banners = getBanners();
+  const newIdx = idx + dir;
+  if(newIdx < 0 || newIdx >= banners.length) return;
+  [banners[idx], banners[newIdx]] = [banners[newIdx], banners[idx]];
+  saveBannersData(banners);
+  buildHero();
+  renderAdminBanners();
+}
+
+function openBannerForm(id) {
+  const form = document.getElementById('bannerForm');
+  form.style.display = 'block';
+  bfSelectedBgVal = 'linear-gradient(135deg,#0a0a0a,#1a1a2e)';
+
+  if(!id) {
+    document.getElementById('bannerFormTitle').textContent = '➕ Novo Banner';
+    document.getElementById('bfEditId').value = '';
+    ['bfTag','bfTitle','bfSub','bfBtn','bfImg'].forEach(i => document.getElementById(i).value = '');
+    document.getElementById('bfAction').value = 'camisas';
+    document.getElementById('bfSelectedBg').value = bfSelectedBgVal;
+    document.getElementById('bannerPreviewImg').style.display = 'none';
+  } else {
+    const banners = getBanners();
+    const b = banners.find(x => x.id === id);
+    if(!b) return;
+    document.getElementById('bannerFormTitle').textContent = '✏️ Editar Banner';
+    document.getElementById('bfEditId').value = id;
+    document.getElementById('bfTag').value = b.tag || '';
+    document.getElementById('bfTitle').value = b.title || '';
+    document.getElementById('bfSub').value = b.sub || '';
+    document.getElementById('bfBtn').value = b.btn || '';
+    document.getElementById('bfImg').value = b.img || '';
+    document.getElementById('bfAction').value = b.action || 'camisas';
+    bfSelectedBgVal = b.bg || bfSelectedBgVal;
+    document.getElementById('bfSelectedBg').value = bfSelectedBgVal;
+    if(b.img) {
+      document.getElementById('bannerPreviewImg').src = b.img;
+      document.getElementById('bannerPreviewImg').style.display = 'block';
+    } else {
+      document.getElementById('bannerPreviewImg').style.display = 'none';
+    }
+    // Mark selected bg
+    document.querySelectorAll('.banner-bg-opt').forEach(el => {
+      el.classList.toggle('sel', el.dataset.bg === bfSelectedBgVal);
+    });
+  }
+  updateBannerPreview();
+  form.scrollIntoView({behavior:'smooth'});
+}
+
+function closeBannerForm() {
+  document.getElementById('bannerForm').style.display = 'none';
+}
+
+function updateBannerPreview() {
+  const tag = document.getElementById('bfTag').value;
+  const title = document.getElementById('bfTitle').value;
+  const sub = document.getElementById('bfSub').value;
+  const img = document.getElementById('bfImg').value;
+  document.getElementById('bpTag').textContent = tag || 'TAG';
+  document.getElementById('bpTitle').innerHTML = (title || 'TÍTULO').replace(/\n/g,'<br>');
+  document.getElementById('bpSub').textContent = sub || 'Subtítulo';
+  const wrap = document.getElementById('bannerPreviewWrap');
+  wrap.style.background = bfSelectedBgVal;
+  const pImg = document.getElementById('bannerPreviewImg');
+  if(img && img.trim()) {
+    pImg.src = img;
+    pImg.style.display = 'block';
+  } else {
+    pImg.style.display = 'none';
+  }
+}
+
+function selectBannerBg(el) {
+  document.querySelectorAll('.banner-bg-opt').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+  bfSelectedBgVal = el.dataset.bg;
+  document.getElementById('bfSelectedBg').value = bfSelectedBgVal;
+  updateBannerPreview();
+}
+
+function bfHandleFile(input) {
+  const file = input.files[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    document.getElementById('bfImg').value = e.target.result;
+    updateBannerPreview();
+  };
+  r.readAsDataURL(file);
+  input.value = '';
+}
+
+function saveBanner() {
+  const title = document.getElementById('bfTitle').value.trim();
+  if(!title) { toast('⚠️ Digite o título'); return; }
+  const editId = document.getElementById('bfEditId').value;
+  const banners = getBanners();
+  const newBanner = {
+    id: editId ? parseInt(editId) : Date.now(),
+    tag: document.getElementById('bfTag').value.trim(),
+    title: document.getElementById('bfTitle').value.trim(),
+    sub: document.getElementById('bfSub').value.trim(),
+    btn: document.getElementById('bfBtn').value.trim(),
+    action: document.getElementById('bfAction').value,
+    img: document.getElementById('bfImg').value.trim(),
+    bg: bfSelectedBgVal
+  };
+  if(editId) {
+    const idx = banners.findIndex(x => x.id === parseInt(editId));
+    if(idx !== -1) banners[idx] = newBanner;
+  } else {
+    banners.push(newBanner);
+  }
+  saveBannersData(banners);
+  buildHero();
+  renderAdminBanners();
+  closeBannerForm();
+  toast('✅ Banner salvo!');
+}
+
+function deleteBanner(id) {
+  if(!confirm('Remover este banner?')) return;
+  const banners = getBanners().filter(b => b.id !== id);
+  saveBannersData(banners);
+  buildHero();
+  renderAdminBanners();
+  toast('🗑️ Banner removido');
+}
+
+function resetBanners() {
+  if(!confirm('Restaurar banners originais?')) return;
+  localStorage.removeItem('wb_banners');
+  buildHero();
+  renderAdminBanners();
+  toast('✅ Banners restaurados!');
+}
+
+// ORDERS ADMIN
+function renderAdminOrders(){
+  const orders=JSON.parse(localStorage.getItem('wb_orders')||'[]');
+  const el=document.getElementById('adminOrdersList');
+  if(!orders.length){el.innerHTML='<p style="text-align:center;color:#bbb;font-size:.75rem;padding:16px;">Nenhum pedido.</p>';return;}
+  el.innerHTML=orders.map(o=>`<div class="admin-order-card"><div class="aoc-head"><span class="aoc-id">${o.id}</span><span class="aoc-date">${o.date}</span></div><div class="aoc-items">${Object.values(o.items||{}).map(i=>`${i.qty}x ${i.name}`).join(', ')}</div><div class="aoc-total">R$ ${o.total?o.total.toFixed(2):'?'}</div>${o.addr?`<div class="aoc-addr">📍 ${esc(o.addr)}</div>`:''}</div>`).join('');
+}
+function exportOrders(){
+  const blob=new Blob([localStorage.getItem('wb_orders')||'[]'],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`wb-pedidos-${Date.now()}.json`;a.click();
+}
+function saveToken(){
+  const t=document.getElementById('mpToken').value.trim();
+  if(!t){toast('⚠️ Digite o token');return;}
+  MP_TOKEN=t;localStorage.setItem('wb_mp_token',t);toast('✅ Token salvo!');
+}
+function saveAdminCreds(){
+  const u=document.getElementById('cfgAdminUser').value.trim();
+  const p=document.getElementById('cfgAdminPass').value;
+  if(!u||p.length<6){toast('⚠️ Senha mínima: 6 caracteres');return;}
+  if(!confirm(`Confirma?\nUsuário: ${u}\nSenha: ${'*'.repeat(p.length)}`))return;
+  ADMIN_CREDS={user:u,pass:p};
+  localStorage.setItem('wb_admin_creds',btoa(JSON.stringify(ADMIN_CREDS)));
+  toast('✅ Credenciais atualizadas!');
+}
+
+// POLICY
+function openPolicy(){document.getElementById('policyModal').classList.add('open');}
+function closePolicyModal(){document.getElementById('policyModal').classList.remove('open');}
+
+// ══════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════
+function esc(s){if(!s)return'';return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function colorHex(c){const m={preto:'#111',preta:'#111',branco:'#f8f8f8',branca:'#f8f8f8',azul:'#1a5fb4',vermelho:'#c0392b',verde:'#1f7b1f',amarelo:'#f39c12',cinza:'#888',roxo:'#6c3483',marrom:'#7d5635'};return m[c.toLowerCase()]||'#ccc';}
+
+// Keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeZoom();closePolicyModal();closeAdmin();closeAdminLogin();}
+  if(e.key==='Enter'){
+    if(document.activeElement.id==='pfColorIn')pfAddTag('color');
+    if(document.activeElement.id==='pfSizeIn')pfAddTag('size');
+    if(document.activeElement.id==='adminPass')doAdminLogin();
+  }
+});
+
+// Swipe
+let touchY0=0;
+document.getElementById('productModal').addEventListener('touchstart',e=>{touchY0=e.touches[0].clientY;});
+document.getElementById('productModal').addEventListener('touchend',e=>{if(e.changedTouches[0].clientY-touchY0>70)closeModal();});
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+window.onload=()=>{
+  document.getElementById('page-home').style.display='block';
+  buildHero();
+  renderProds();
+  updateCartUI();
+  updateWishlistCount();
+  updateUserUI();
+  initTimer();
+  if(user){
+    document.getElementById('authLoginForm').style.display='none';
+    document.getElementById('authLoggedForm').style.display='block';
+  }
+};
+</script>
+</body>
+</html>
